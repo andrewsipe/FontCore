@@ -18,6 +18,7 @@
         <a href="index.html">Home</a>
         <a href="how-tools-use-it.html">How tools use it</a>
         <a href="naming-rules.html">Naming rules</a>
+        <a href="run-order.html">Run order</a>
         <a href="modules.html" aria-current="page">Modules</a>
         <a href="developing.html">Developing</a>
       </nav>
@@ -39,6 +40,7 @@
         <tr><td><code>core_cli_help</code></td><td>Building blocks for <code>--help</code> screens.</td></tr>
         <tr><td><code>core_error_handling</code></td><td>Tracks errors across a batch and reports them.</td></tr>
         <tr><td><code>core_logging_config</code></td><td>Logging setup and verbosity.</td></tr>
+        <tr><td><code>core_run_report</code></td><td>Prints what a run did in one order, the closing sentence, and the exit code.</td></tr>
       </tbody>
     </table>
 
@@ -52,6 +54,9 @@
         <tr><td><code>core_font_utils</code></td><td>Validates PostScript names and cleans folder and file names.</td></tr>
         <tr><td><code>core_font_sorter</code></td><td>Groups fonts into families and sorts by weight, width and style.</td></tr>
         <tr><td><code>core_variable_font_detection</code></td><td>Finds variable fonts, their axes and instances.</td></tr>
+        <tr><td><code>core_variable_traits</code></td><td>Reads which axes of a variable font are free, and whether its slope is free, upright or italic.</td></tr>
+        <tr><td><code>core_slant_measure</code></td><td>Measures how far the letters lean, from the outlines, and compares it with the declared italic angle.</td></tr>
+        <tr><td><code>core_slope_resolver</code></td><td>Decides once per run, for every tool, whether each font is Upright or Italic (STAT, outlines, then filename, names and flags).</td></tr>
       </tbody>
     </table>
 
@@ -78,6 +83,7 @@
         <tr><td><code>core_ttx_table_io</code></td><td>Reads and writes font tables as TTX.</td></tr>
         <tr><td><code>core_stat_builder</code></td><td>Writes STAT axis values and named instances.</td></tr>
         <tr><td><code>core_gpos_repair</code></td><td>GPOS repairs needed before the variable-font instancer.</td></tr>
+        <tr><td><code>core_coverage_sort</code></td><td>Sorts GSUB, GPOS and GDEF coverage tables into glyph order, keeping each glyph's data with it.</td></tr>
         <tr><td><code>core_ot_label_scanner</code> / <code>_reflow</code> / <code>_suggest</code></td><td>Find, move and suggest labels for stylistic sets and other features.</td></tr>
         <tr><td><code>core_metadata_catalog</code></td><td>Looks up family metadata in a JSON catalog.</td></tr>
       </tbody>

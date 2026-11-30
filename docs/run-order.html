@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Run order · FontCore</title>
+  <meta name="description" content="The order to run the font tools in, and why." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html">FontCore <span>docs</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="how-tools-use-it.html">How tools use it</a>
+        <a href="naming-rules.html">Naming rules</a>
+        <a href="run-order.html" aria-current="page">Run order</a>
+        <a href="modules.html">Modules</a>
+        <a href="developing.html">Developing</a>
+      </nav>
+      <a class="github-link" href="https://github.com/andrewsipe/FontCore">GitHub</a>
+    </div>
+  </header>
+
+  <main>
+    <p class="meta">Workflow</p>
+    <h1>Run order</h1>
+    <p class="lede">
+      The tools each change a different part of a font, but some read what another writes. Run them in this order and none
+      of them undoes another's work. Work on copies, and preview each step with <code>-n</code> first.
+    </p>
+
+    <ol class="steps">
+      <li><span class="term">fontcatalyst</span>Unwrap WOFF and WOFF2 to TTF or OTF. Variable fonts keep their outline format and their <code>fvar</code> and STAT.</li>
+      <li><span class="term">filenametools</span>Tidy static filenames. The names are built from them in the next steps, so they come first. Variable files are left alone; <code>check</code> flags old variable forms.</li>
+      <li><span class="term">fontrenamer --variable-only</span>Rename variable fonts to the house form, from the filename and the font's tables. Static files are left alone.</li>
+      <li><span class="term">fontnameid batch NamesClean -fp</span>Rewrite name IDs 1 to 6, 16 and 17, building the family, style and full names from the filenames, and remove Mac and FontSquirrel records.</li>
+      <li><span class="term">fontnameid replace</span>Put back what a filename can't hold: accents (<code>-F "Apercu" -R "Aperçu"</code>) and joined words (<code>-F "Jet Brains" -R "JetBrains"</code>). Run it after every <code>-fp</code> pass, because <code>-fp</code> rebuilds those names.</li>
+      <li><span class="term">fontfixer</span>Decide each font Upright or Italic and set the flags, italic angle and caret to match. It also brings the style name (ID 2) in line with its flags, so it goes after the naming steps.</li>
+      <li><span class="term">ebrium</span>Set vertical metrics. It groups fonts by typographic family (ID 16), so it goes last, once the names are final.</li>
+    </ol>
+
+    <h2>Running it twice</h2>
+    <p>
+      On a copy, run the whole sequence a second time. The second pass should change nothing. If a font changes again,
+      one tool is undoing another's work, and that is a bug worth reporting with the font's name.
+    </p>
+
+    <h2>Things to know</h2>
+    <ul>
+      <li><strong>fontrenamer follows the name records.</strong> If a font's tables say Italic and you renamed it Upright by hand, it will rename it back. Keep such a font out of the run until its tables are fixed.</li>
+      <li><strong>Names come from filenames.</strong> Anything you fix in the name records by hand is rebuilt by the next <code>-fp</code> pass unless it is in your replace list.</li>
+      <li><strong>Fonts you can't decide automatically are listed, not changed.</strong> FontFixer ends with a list of fonts whose flag and outlines disagree about their lean. Check those by eye.</li>
+    </ul>
+
+    <h2>After the Python tools: VarFontStudio</h2>
+    <p>
+      For variable fonts, VarFontStudio comes after all of the above: it plans instances and writes STAT, <code>fvar</code> instances
+      and the name records it owns. Don't run <code>fontnameid -fp</code> or <code>fontfixer</code> on a font after exporting it from VarFontStudio;
+      they would rewrite the names and flags it set.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://github.com/andrewsipe/FontCore">andrewsipe/FontCore</a>
+    · static Pages site from the <code>docs/</code> folder on <code>main</code>
+  </footer>
+</body>
+</html>

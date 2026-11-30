@@ -18,6 +18,7 @@
         <a href="index.html">Home</a>
         <a href="how-tools-use-it.html">How tools use it</a>
         <a href="naming-rules.html" aria-current="page">Naming rules</a>
+        <a href="run-order.html">Run order</a>
         <a href="modules.html">Modules</a>
         <a href="developing.html">Developing</a>
       </nav>
@@ -26,7 +27,7 @@
   </header>
 
   <main>
-    <p class="meta">House conventions</p>
+    <p class="meta">House conventions · v0.22.2</p>
     <h1>Naming rules</h1>
     <p class="lede">
       The tools read the style from the filename and build the name records from it. These are the owner's conventions,
@@ -37,7 +38,7 @@
     <table>
       <thead><tr><th>Record</th><th>Holds</th></tr></thead>
       <tbody>
-        <tr><td>Family (ID 1)</td><td>The family plus every style word except <code>Regular</code>, <code>Italic</code> and <code>Bold</code>. Variable fonts keep <code>Variable</code>.</td></tr>
+        <tr><td>Family (ID 1)</td><td>The family plus every style word except <code>Regular</code>, <code>Italic</code> and <code>Bold</code>.</td></tr>
         <tr><td>Style (ID 2)</td><td>One of <code>Regular</code>, <code>Italic</code>, <code>Bold</code>, <code>Bold Italic</code>.</td></tr>
         <tr><td>Full name (ID 4)</td><td>Family and style, and it keeps <code>Regular</code>.</td></tr>
         <tr><td>Typographic style (ID 17)</td><td>The whole style. It always has a weight.</td></tr>
@@ -53,9 +54,44 @@
         <tr><td><code>Probe-RegularItalic</code></td><td>Probe</td><td>Italic</td><td>Probe Regular Italic</td><td>Regular Italic</td></tr>
         <tr><td><code>Probe-Semibold</code></td><td>Probe Semibold</td><td>Regular</td><td>Probe Semibold</td><td>Semibold</td></tr>
         <tr><td><code>Probe-Condensed</code></td><td>Probe Condensed</td><td>Regular</td><td>Probe Condensed Regular</td><td>Condensed Regular</td></tr>
-        <tr><td><code>Probe-Variable</code></td><td>Probe Variable</td><td>Regular</td><td>Probe Variable</td><td>Regular</td></tr>
       </tbody>
     </table>
+
+    <h2>How a filename is read</h2>
+    <ul>
+      <li>One hyphen separates the family from the style: <code>Family-Style</code>. A filename with no hyphen has no style to read.</li>
+      <li>Words break at a capital, a space, an underscore and a period: <code>Lto.UnicoreLab</code> reads as “Lto Unicore Lab”. A period inside a number stays (<code>1.2</code>).</li>
+      <li>A width or optical-size word at the end of a family is split off only where a new word starts. <code>ArizonaMixCompressed</code> gives the width Compressed, but <code>Mix</code> keeps its x and <code>Teletext</code> its text.</li>
+      <li>Names are built from the filename alone. Nothing from the old name records is kept, so running <code>-fp</code> twice gives the same names.</li>
+      <li>Filenames are plain ASCII, so accents are not in the names they build. Put them back with the find-and-replace step (<code>-F "Apercu" -R "Aperçu"</code>).</li>
+      <li>When a tool writes a filename, spaces and periods are removed and forbidden characters dropped; an existing hyphen or underscore stays, so a vendor prefix such as <code>ABC_</code> survives. Folder names are different: spaces become underscores.</li>
+    </ul>
+
+    <h2>Variable fonts</h2>
+    <p>
+      A variable font is a family, or a slice of one, not a single face. What is fixed about it goes before the hyphen;
+      what varies goes after it. The font's tables decide which axes are free; the filename supplies the family and the locked words.
+    </p>
+    <p><code>Family{OpticalSize}{Width}{Variant}{Weight}-{FreeExtras}Variable{Slope}</code></p>
+    <ul>
+      <li><code>Variable</code> is the marker. Left of it, the free extra axes: <code>Width</code>, <code>OpticalSize</code>, then <code>Custom</code> for any unregistered axis.</li>
+      <li>Right of it, a fixed slope: <code>Upright</code>, or the designer's own word (<code>Italic</code>, <code>Oblique</code>, <code>Backslant</code>…), kept as spelled. No word there means the slope is free.</li>
+      <li>A weight is written in the family only when the filename already states it (<code>AugureStereoLight-WidthVariable</code>). The name records and <code>usWeightClass</code> are not used for it.</li>
+      <li>A font with all four registered axes free is a collection: <code>ProbeCollection-Variable</code>. A font with no free axes is named as a static font.</li>
+    </ul>
+    <table>
+      <thead><tr><th>Filename</th><th>ID 1 / ID 2</th><th>ID 16</th><th>ID 17</th><th>ID 4</th></tr></thead>
+      <tbody>
+        <tr><td><code>Probe-Variable</code></td><td>Probe Variable / Regular</td><td>Probe Variable</td><td>Upright Italic</td><td>Probe Variable Upright Italic</td></tr>
+        <tr><td><code>Probe-VariableItalic</code></td><td>Probe Variable / Italic</td><td>Probe Variable</td><td>Italic</td><td>Probe Variable Italic</td></tr>
+        <tr><td><code>Probe-WidthVariableUpright</code></td><td>Probe Variable Width / Regular</td><td>Probe Variable</td><td>Width Upright</td><td>Probe Variable Width Upright</td></tr>
+        <tr><td><code>AugureStereoLight-WidthVariable</code></td><td>Augure Stereo Light Variable Width / Regular</td><td>Augure Stereo Light Variable</td><td>Width Upright Italic</td><td>Augure Stereo Light Variable Width Upright Italic</td></tr>
+      </tbody>
+    </table>
+    <p>
+      “Upright Italic” in ID 17 means the slope is free: the file holds both. Whether a fixed slope is Upright or Italic is
+      voted on by STAT, the italic flags, the names and the named instances; the italic angle is not used.
+    </p>
 
     <h2>Words and compounds</h2>
     <ul>
@@ -90,7 +126,7 @@
     </div>
 
     <h2>Known splits are not fixed here</h2>
-    <p>Splits such as <code>S Sm</code> (ScreenSmart) or <code>3 D</code> are handled by the NameID find-and-replace step, not by the rules above.</p>
+    <p>Splits such as <code>S Sm</code> (ScreenSmart) or <code>3 D</code>, and accents, are handled by the NameID find-and-replace step (<code>fontnameid replace</code>), not by the rules above. Run it after every <code>-fp</code> pass, because <code>-fp</code> rebuilds the names from the filename.</p>
   </main>
 
   <footer class="site-footer">

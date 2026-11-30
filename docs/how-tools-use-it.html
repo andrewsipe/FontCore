@@ -18,6 +18,7 @@
         <a href="index.html">Home</a>
         <a href="how-tools-use-it.html" aria-current="page">How tools use it</a>
         <a href="naming-rules.html">Naming rules</a>
+        <a href="run-order.html">Run order</a>
         <a href="modules.html">Modules</a>
         <a href="developing.html">Developing</a>
       </nav>
@@ -69,12 +70,12 @@ python tools/vendor_fontcore.py sync ../Ebrium   # copy, stamp, remove stale mod
     <table>
       <thead><tr><th>Tool</th><th>Command</th><th>Uses</th></tr></thead>
       <tbody>
-        <tr><td><a href="https://github.com/andrewsipe/FontNameID">FontNameID</a></td><td><code>fontnameid</code></td><td>Naming rules, filename parsing, the shared replacer run, TTX and variable-font helpers</td></tr>
-        <tr><td><a href="https://github.com/andrewsipe/Filename_Tools">Filename_Tools</a></td><td><code>filenametools</code></td><td>Console output, file collection, style dictionaries</td></tr>
-        <tr><td><a href="https://github.com/andrewsipe/FileRenamer">FileRenamer</a></td><td><code>fontrenamer</code></td><td>File collection, filename and font metadata, sorting, naming rules</td></tr>
-        <tr><td><a href="https://github.com/andrewsipe/FontFixer">FontFixer</a></td><td><code>fontfixer</code></td><td>Console output, file collection, logging</td></tr>
+        <tr><td><a href="https://github.com/andrewsipe/FontNameID">FontNameID</a></td><td><code>fontnameid</code></td><td>Naming rules, filename parsing (static and variable), the shared replacer run, the Upright or Italic decision, TTX and variable-font helpers</td></tr>
+        <tr><td><a href="https://github.com/andrewsipe/Filename_Tools">Filename_Tools</a></td><td><code>filenametools</code></td><td>Console output, file collection, style dictionaries, variable-font filename parsing</td></tr>
+        <tr><td><a href="https://github.com/andrewsipe/FileRenamer">FileRenamer</a></td><td><code>fontrenamer</code></td><td>File collection, filename and font metadata, sorting, naming rules, variable-font naming, the Upright or Italic decision</td></tr>
+        <tr><td><a href="https://github.com/andrewsipe/FontFixer">FontFixer</a></td><td><code>fontfixer</code></td><td>Console output, file collection, logging, the run report, slant measuring and the Upright or Italic decision</td></tr>
         <tr><td><a href="https://github.com/andrewsipe/Ebrium">Ebrium</a></td><td><code>ebrium</code></td><td>Console output, help screens, font sorting, logging</td></tr>
-        <tr><td><a href="https://github.com/andrewsipe/FontCatalyst">FontCatalyst</a></td><td><code>fontcatalyst</code></td><td>Console output, help screens, file collection, logging</td></tr>
+        <tr><td><a href="https://github.com/andrewsipe/FontCatalyst">FontCatalyst</a></td><td><code>fontcatalyst</code></td><td>Console output, help screens, file collection, logging, coverage-table sorting</td></tr>
       </tbody>
     </table>
     <p>Each tool's <code>FontCore/VENDOR.md</code> says which FontCore version it has.</p>
