@@ -500,6 +500,14 @@ words and the designer's slope word. Variable fonts have their own name engine (
 **Plausible, not exact:** a font with no weight axis and no weight word in its filename (about 98% of the 387 weight-less fonts) reads as free-weight.
 Named instances are never used for ID17: the default instance would give two files in 23% of multi-file families the same ID16 + ID17.
 
+#### Filename stems vs folder names (2026-11-30, FontCore 0.22.0)
+
+Two sanitizers in `core_font_utils.py`, not one:
+
+- `sanitize_folder_name` is for directories: forbidden characters and spaces become `_` ("Sharp Type" -> "Sharp_Type"); empty is "Unknown". Unchanged.
+- `sanitize_filename_stem` is for font filename stems. A single `-` is the family/subfamily hinge, so it never adds one: spaces are removed ("Foo Bar" -> "FooBar"), forbidden characters are dropped ("Foo:Bar" -> "FooBar"), existing `-` and `_` are kept (runs collapsed, none at the ends), so a vendor prefix such as "ABC_" survives. Empty stays "".
+
+
 ### Area 6: The console contract (`core_console_styles.py` and each tool's summary)
 
 Each tool was run on a folder with one good font and one corrupt font (a valid header followed by zeros):
