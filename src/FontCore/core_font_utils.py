@@ -12,7 +12,7 @@ Folders and filename stems are sanitized differently:
 - ``sanitize_filename_stem`` is for font filename stems. A single ``-`` is the
   family/subfamily hinge (Family-Regular, Family-Variable), so it never adds a
   hyphen: spaces are removed ("Foo Bar" -> "FooBar"), forbidden characters are
-  dropped, and hyphens and underscores already in the input are kept (a vendor
+  dropped, periods are removed, and hyphens and underscores already in the input are kept (a vendor
   prefix such as "ABC_" stays). An empty name stays "".
 """
 
@@ -111,7 +111,8 @@ def sanitize_filename_stem(name: str) -> str:
 
     Spaces are removed (a PascalCase join), forbidden and control characters are
     dropped, and existing ``-`` and ``_`` are kept with runs collapsed to one and
-    none left at either end. Leading and trailing dots are removed. Empty input
+    none left at either end. Periods are removed anywhere ("Lto.Unicore" ->
+    "LtoUnicore"): a period mid-name reads as an extension to some tools. Empty input
     returns "" (not "Unknown", which is for folders). Capped at 200 characters.
 
     >>> sanitize_filename_stem("Foo Bar")
@@ -124,11 +125,11 @@ def sanitize_filename_stem(name: str) -> str:
     if not name or not name.strip():
         return ""
     stem = re.sub(_FORBIDDEN, "", name)
-    stem = re.sub(r"\s+", "", stem)
+    stem = re.sub(r"[\s.]+", "", stem)
     stem = re.sub(r"_+", "_", stem)
     stem = re.sub(r"-+", "-", stem)
-    stem = stem.strip("._-")
-    return stem[:200].rstrip("._-")
+    stem = stem.strip("_-")
+    return stem[:200].rstrip("_-")
 
 
 def count_items_per_group(

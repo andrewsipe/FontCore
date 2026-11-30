@@ -40,3 +40,9 @@ def test_tabs_and_control_characters_go():
 def test_the_cap_is_200_and_leaves_no_dangling_hyphen():
     out = sanitize_filename_stem("A" * 199 + "-Bold")
     assert len(out) <= 200 and not out.endswith("-")
+
+
+def test_periods_are_removed_anywhere():
+    assert sanitize_filename_stem("Lto.UnicoreLab-Variable") == "LtoUnicoreLab-Variable"
+    assert sanitize_filename_stem(".Foo..Bar.") == "FooBar"
+    assert sanitize_filename_stem("No.1-Regular") == "No1-Regular"
