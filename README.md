@@ -1,6 +1,6 @@
 # FontCore
 
-**Version 0.22.2** · [Docs](https://andrewsipe.github.io/FontCore/)
+**Version 0.22.3** · [Docs](https://andrewsipe.github.io/FontCore/)
 
 FontCore is the shared engine behind a small set of font tools for collecting and cleaning up fonts. You don't install it yourself: each tool carries its own copy of the parts it needs. It's what makes the tools look alike in the terminal and agree on how a font should be named.
 
