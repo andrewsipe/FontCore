@@ -41,12 +41,12 @@ TABLE = [
      "Probe Display Condensed Variable Italic"),
     ("ProbeCollection-Variable", "Probe Collection Variable", "Probe Collection Variable", "Upright Italic",
      "Probe Collection Variable Upright Italic"),
-    ("AugureStereoLight-WidthVariable", "Augure Stereo Light Variable Width", "Augure Stereo Light Variable", "Width Upright Italic",
-     "Augure Stereo Light Variable Width Upright Italic"),
-    ("AugureStereoLight-WidthVariableUpright", "Augure Stereo Light Variable Width", "Augure Stereo Light Variable", "Width Upright",
-     "Augure Stereo Light Variable Width Upright"),
-    ("RobotoFlex-CustomVariable", "Roboto Flex Variable Custom", "Roboto Flex Variable", "Custom Upright Italic",
-     "Roboto Flex Variable Custom Upright Italic"),
+    ("ProbeStereoLight-WidthVariable", "Probe Stereo Light Variable Width", "Probe Stereo Light Variable", "Width Upright Italic",
+     "Probe Stereo Light Variable Width Upright Italic"),
+    ("ProbeStereoLight-WidthVariableUpright", "Probe Stereo Light Variable Width", "Probe Stereo Light Variable", "Width Upright",
+     "Probe Stereo Light Variable Width Upright"),
+    ("WidgetFlex-CustomVariable", "Widget Flex Variable Custom", "Widget Flex Variable", "Custom Upright Italic",
+     "Widget Flex Variable Custom Upright Italic"),
 ]
 
 
@@ -120,11 +120,11 @@ def test_a_weight_before_variable_is_still_invalid():
 @pytest.mark.parametrize(
     "name, expected",
     [
-        ("BT_Avance-Variable", "BT_Avance-Variable"),
+        ("AB_Mockup-Variable", "AB_Mockup-Variable"),
         ("00_Quatorze-Variable", "00_Quatorze-Variable"),
         ("OCR_010204-Variable", "OCR_010204-Variable"),
         ("FutterGrotesk_UT-VariableItalic", "FutterGrotesk_UT-VariableItalic"),
-        ("BT_Avance-CondensedVariable", "BT_AvanceCondensed-Variable"),
+        ("AB_Mockup-CondensedVariable", "AB_MockupCondensed-Variable"),
         ("Probe Two-Variable", "ProbeTwo-Variable"),
         ("Probe-VariableAlt", "ProbeAlt-Variable"),
         ("Probe-VariableCutItalic", "ProbeCut-VariableItalic"),
@@ -214,7 +214,7 @@ def test_the_designer_s_slope_word_survives_into_the_filename(tmp_path):
 
 
 def test_the_slope_word_in_the_filename_beats_the_italic_in_id2_and_the_instances(tmp_path):
-    # QualionNeue: an Upright, Italic and Oblique set whose ID2 and ID17 all say Italic.
+    # FixtureNeue: an Upright, Italic and Oblique set whose ID2 and ID17 all say Italic.
     font = make(style="Italic", italic_bits=True, id17="Italic")
     assert stem(resolve(font, tmp_path, "Probe-VariableOblique.ttf")) == "Probe-VariableOblique"
     # MGFSans: the instances list both Italic and Heavy Slanted; the tie must not go to Italic.
@@ -225,11 +225,11 @@ def test_the_slope_word_in_the_filename_beats_the_italic_in_id2_and_the_instance
 
 
 def test_an_italic_only_file_with_an_ital_axis_that_never_reaches_upright_is_italic(tmp_path):
-    # BT_Circuit: a 3..24 `ital` axis (a degree of italic), the default already leans, a separate Upright file exists
+    # An italic-only font: a 3..24 `ital` axis (a degree of italic), the default already leans, a separate Upright file exists
     font = make(axes=(("wght", 100, 100, 900), ("ital", 3, 3, 24)), instances=("Light Italic 3",))
     font["post"].italicAngle = -3.4
     assert stem(resolve(font, tmp_path, "Probe-VariableItalic.ttf")) == "Probe-VariableItalic"
-    # Costaline: the axis defaults to 0 but the file leans and every instance is Italic
+    # Another: the axis defaults to 0 but the file leans and every instance is Italic
     font = make(axes=(("wght", 100, 900, 900), ("ital", 0, 0, 9)), instances=("Thin Italic", "Italic"))
     font["post"].italicAngle = -10.0
     assert stem(resolve(font, tmp_path, "Probe-VariableItalic.ttf")) == "Probe-VariableItalic"
@@ -241,7 +241,7 @@ def test_a_real_ital_axis_with_an_upright_default_stays_free(tmp_path):
     font = make(axes=(("wght", 100, 400, 900), ("ital", 100, 100, 1000)), instances=("Thin Italic",))
     font["post"].italicAngle = 5.35  # the old wrong positive angle is not a lean
     assert stem(resolve(font, tmp_path, "Probe-Variable.ttf")) == "Probe-Variable"
-    # a roman + italic file whose axis defaults to 1 (TCO_Kuareen, Vogie) reaches upright, so it is free
+    # a roman + italic file whose axis defaults to 1 reaches upright, so it is free
     font = make(axes=(("wght", 200, 900, 900), ("ital", 0, 1, 1)), instances=("Light", "Light Italic"))
     font["post"].italicAngle = -12.0
     assert stem(resolve(font, tmp_path, "Probe-Variable.ttf")) == "Probe-Variable"
@@ -259,19 +259,19 @@ def test_italic_flags_on_a_font_that_does_not_lean_keep_an_upright_filename(tmp_
 
 def test_a_weight_the_filename_states_goes_in_the_family(tmp_path):
     font = make(axes=(("wdth", 75, 100, 125), ("slnt", -12, 0, 0)))
-    slots = resolve(font, tmp_path, "AugureStereo-VariableLight.ttf")
-    assert stem(slots) == "AugureStereoLight-WidthVariable"
-    assert build_id16_from_variable_slots(slots) == "Augure Stereo Light Variable"
+    slots = resolve(font, tmp_path, "ProbeStereo-VariableLight.ttf")
+    assert stem(slots) == "ProbeStereoLight-WidthVariable"
+    assert build_id16_from_variable_slots(slots) == "Probe Stereo Light Variable"
     assert build_id17_from_variable_slots(slots) == "Width Upright Italic"
 
 
 def test_a_locked_regular_the_filename_states_is_written(tmp_path):
     font = make(axes=WIDTH_ONLY)
-    slots = resolve(font, tmp_path, "AugureStereo-VariableRegular.ttf")
-    assert stem(slots) == "AugureStereoRegular-WidthVariableUpright"
-    assert build_id16_from_variable_slots(slots) == "Augure Stereo Regular Variable"
-    free = resolve(make(axes=(("wght", 100, 400, 900), ("wdth", 75, 100, 125))), tmp_path, "AugureStereo-Variable.ttf")
-    assert stem(free) == "AugureStereo-WidthVariableUpright"  # a free weight stays unmarked: the two differ
+    slots = resolve(font, tmp_path, "ProbeStereo-VariableRegular.ttf")
+    assert stem(slots) == "ProbeStereoRegular-WidthVariableUpright"
+    assert build_id16_from_variable_slots(slots) == "Probe Stereo Regular Variable"
+    free = resolve(make(axes=(("wght", 100, 400, 900), ("wdth", 75, 100, 125))), tmp_path, "ProbeStereo-Variable.ttf")
+    assert stem(free) == "ProbeStereo-WidthVariableUpright"  # a free weight stays unmarked: the two differ
 
 
 def test_a_weight_in_a_plain_filename_counts_when_the_font_has_no_weight_axis(tmp_path):
@@ -290,11 +290,11 @@ def test_a_weight_in_a_plain_filename_is_ignored_when_the_font_has_a_free_weight
 
 
 def test_a_weight_less_font_with_no_weight_in_its_filename_gets_none_and_no_placeholder(tmp_path):
-    # Danfo: custom axis only, ID17 says Regular, usWeightClass says 100, and the font looks Black: none of that is used
+    # Dummy: custom axis only, ID17 says Regular, usWeightClass says 100, and the font looks Black: none of that is used
     font = make(axes=(("DCAY", 0, 0, 900),), style="Regular", id17="Regular", weight_class=100)
-    slots = resolve(font, tmp_path, "Danfo-Variable.ttf")
-    assert stem(slots) == "Danfo-CustomVariableUpright"
-    assert build_id16_from_variable_slots(slots) == "Danfo Variable"
+    slots = resolve(font, tmp_path, "Dummy-Variable.ttf")
+    assert stem(slots) == "Dummy-CustomVariableUpright"
+    assert build_id16_from_variable_slots(slots) == "Dummy Variable"
 
 
 def test_a_slope_only_font_with_no_weight_word_is_plain_variable(tmp_path):
@@ -308,7 +308,7 @@ def test_a_weight_word_in_the_filename_is_used_when_the_font_has_no_weight_axis(
 
 
 def test_a_locked_weight_already_in_the_family_is_not_written_twice(tmp_path):
-    assert stem(resolve(make(axes=WIDTH_ONLY), tmp_path, "AugureStereoLight-Variable.ttf")) == "AugureStereoLight-WidthVariableUpright"
+    assert stem(resolve(make(axes=WIDTH_ONLY), tmp_path, "ProbeStereoLight-Variable.ttf")) == "ProbeStereoLight-WidthVariableUpright"
 
 
 def test_a_weight_word_in_the_filename_is_dropped_when_the_font_has_a_free_weight_axis(tmp_path):
@@ -331,7 +331,7 @@ def test_underscores_survive_the_font_tables_too(tmp_path):
 
 
 def test_a_filename_with_no_marker_keeps_its_family_text_too(tmp_path):
-    assert stem(resolve(make(), tmp_path, "BT_Avance-Regular.ttf")) == "BT_Avance-VariableUpright"
+    assert stem(resolve(make(), tmp_path, "AB_Mockup-Regular.ttf")) == "AB_Mockup-VariableUpright"
 
 
 def test_a_variant_word_survives_the_font_tables(tmp_path):

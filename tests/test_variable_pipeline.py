@@ -79,8 +79,8 @@ def test_the_resolver_can_be_given_the_original_filename_when_the_file_sits_unde
     from FontCore.core_variable_filename_parser import format_variable_filename, resolve_variable_slots
 
     path = save(make(axes=(("wght", 100, 400, 900), ("wdth", 75, 100, 125))), tmp_path, "_tmp_0123456789ab.ttf")
-    slots = resolve_variable_slots(path, name="BT_Avance-Variable.ttf")
-    assert format_variable_filename(slots) == "BT_Avance-WidthVariableUpright"
+    slots = resolve_variable_slots(path, name="AB_Mockup-Variable.ttf")
+    assert format_variable_filename(slots) == "AB_Mockup-WidthVariableUpright"
 
 
 # ---- the run's family-wide slope decision -------------------------------------------------------------------

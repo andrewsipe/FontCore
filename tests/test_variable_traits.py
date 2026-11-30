@@ -205,7 +205,7 @@ WIDTH_ONLY = (("wdth", 75, 100, 125),)
 
 @pytest.mark.parametrize("kwargs", [dict(id17="Black"), dict(style="Light"), dict(id17="Regular"), dict(instances=("Bold", "Bold")), dict(weight_class=900)])
 def test_a_font_with_no_weight_axis_gets_no_weight_word_from_its_names_or_weight_class(kwargs):
-    # Danfo says Regular in ID17 and looks Black: the name table is not evidence of a weight
+    # Dummy says Regular in ID17 and looks Black: the name table is not evidence of a weight
     t = traits(make(axes=WIDTH_ONLY, **kwargs))
     assert t.locked_weight is None and not t.weight_free
 
@@ -238,8 +238,8 @@ def test_italic_bits_and_names_win_over_upright_looking_instances_and_stat_witho
 
 def test_the_filename_slope_word_decides_the_traits_word():
     font = make(style="Italic", italic_bits=True, id17="Italic", instances=("Italic",))
-    assert analyze_variable_traits(font, "QualionNeue-VariableOblique.ttf").slope_word == "Oblique"
-    assert analyze_variable_traits(font, "QualionNeue-VariableItalic.ttf").slope_word == "Italic"
+    assert analyze_variable_traits(font, "FixtureNeue-VariableOblique.ttf").slope_word == "Oblique"
+    assert analyze_variable_traits(font, "FixtureNeue-VariableItalic.ttf").slope_word == "Italic"
 
 
 def test_a_font_with_every_axis_pinned_is_called_out(tmp_path):

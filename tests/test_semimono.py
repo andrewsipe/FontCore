@@ -9,7 +9,7 @@ def test_style_joins():
 
 
 def test_family_part_joins():
-    assert split_family_subfamily("ABC_GaisyrSemiMono-Regular.ttf") == ("ABC Gaisyr SemiMono", "Regular")
+    assert split_family_subfamily("AB_ProbeSemiMono-Regular.ttf") == ("AB Probe SemiMono", "Regular")
     assert split_family_subfamily("Spot-SemiMonoBoldItalic.ttf") == ("Spot", "SemiMono Bold Italic")
 
 

@@ -155,8 +155,8 @@ def test_upright_and_roman_markers_mean_a_fixed_upright(filename):
     assert build_id17_from_variable_slots(slots) == "Upright"
 
 
-def test_augure_stereo_weight_grid_invalid():
-    slots = parse_variable_filename("AugureStereo-BoldVariable.ttf")
+def test_probe_stereo_weight_grid_invalid():
+    slots = parse_variable_filename("ProbeStereo-BoldVariable.ttf")
     assert slots is not None
     assert not slots.is_valid
     assert slots.width is None
@@ -172,17 +172,17 @@ def test_inverted_vendor_pattern():
 
 
 def test_non_variable_returns_none():
-    assert parse_variable_filename("Helvetica-Bold.ttf") is None
+    assert parse_variable_filename("Sample-Bold.ttf") is None
 
 
 @pytest.mark.parametrize(
     "stem,expected",
     [
         ("Roslindale-Variable", True),
-        ("QualionNeue-VariableItalic", True),
+        ("FixtureNeue-VariableItalic", True),
         ("ReaderPro-CondensedVariable", True),
-        ("Helvetica-Bold", False),
-        ("QualionNeue-Regular", False),
+        ("Sample-Bold", False),
+        ("FixtureNeue-Regular", False),
     ],
 )
 def test_filename_has_variable_marker(stem, expected):
@@ -214,22 +214,22 @@ def test_variable_slots_from_path():
 
 
 def test_extractor_footgun_no_double_variable_suffix():
-    stem = "QualionNeue-VariableItalic"
+    stem = "FixtureNeue-VariableItalic"
     assert filename_has_variable_marker(stem)
     if not filename_has_variable_marker(stem):
         stem = f"{stem}-Variable"
-    assert stem == "QualionNeue-VariableItalic"
+    assert stem == "FixtureNeue-VariableItalic"
 
 
 @pytest.mark.parametrize(
     "text,expected",
     [
-        ("Helvetica-Variable", "Helvetica"),
-        ("Helvetica-VariableItalic", "Helvetica"),
-        ("Helvetica-VariableUpright", "Helvetica"),
-        ("Helvetica-VariableRoman", "Helvetica"),
-        ("Helvetica Variable Roman", "Helvetica"),
-        ("Helvetica Variable Upright", "Helvetica"),
+        ("Sample-Variable", "Sample"),
+        ("Sample-VariableItalic", "Sample"),
+        ("Sample-VariableUpright", "Sample"),
+        ("Sample-VariableRoman", "Sample"),
+        ("Sample Variable Roman", "Sample"),
+        ("Sample Variable Upright", "Sample"),
         ("Muller Next Variable Roman", "Muller Next"),
     ],
 )

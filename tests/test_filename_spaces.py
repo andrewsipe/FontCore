@@ -12,7 +12,7 @@ from FontCore.core_filename_parts_parser import format_pascal_words, parse_filen
     "value, expected",
     [
         ("Walkway Expand Bold", "Walkway Expand Bold"),
-        ("Times New Roman Cyr Bold Italic", "Times New Roman Cyr Bold Italic"),
+        ("Specimen Serif Cyr Bold Italic", "Specimen Serif Cyr Bold Italic"),
         ("Unique Light ITALIC", "Unique Light ITALIC"),
         ("Wacky Action BTN Bold", "Wacky Action BTN Bold"),
         ("Walkway UltraExpand", "Walkway Ultra Expand"),

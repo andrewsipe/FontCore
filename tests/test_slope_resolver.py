@@ -141,13 +141,13 @@ def test_a_lone_italic_named_font_is_overruled_when_it_leans_less_than_an_italic
 def test_a_lone_cursive_or_corsiva_that_leans_with_italic_flags_is_an_italic_alternate():
     d = resolve_slopes([ev("FL_Rare-VariableCursive.ttf", names_italic=True, bits_italic=True, lean=15.5)])[0]
     assert d.slope == "italic" and not d.review
-    d = resolve_slopes([ev("AL_Sigla-VariableCorsiva.ttf", names_italic=True, lean=15.0)])[0]
+    d = resolve_slopes([ev("AB_Gadget-VariableCorsiva.ttf", names_italic=True, lean=15.0)])[0]
     assert d.slope == "italic"
 
 
 def test_a_pair_with_a_corsiva_is_split_by_the_lean():
-    d = by_name(resolve_slopes([ev("AL_Sigla-VariableUpright.ttf", lean=0), ev("AL_Sigla-VariableCorsiva.ttf", lean=15)]))
-    assert d["AL_Sigla-VariableCorsiva.ttf"].slope == "italic" and d["AL_Sigla-VariableUpright.ttf"].slope == "upright"
+    d = by_name(resolve_slopes([ev("AB_Gadget-VariableUpright.ttf", lean=0), ev("AB_Gadget-VariableCorsiva.ttf", lean=15)]))
+    assert d["AB_Gadget-VariableCorsiva.ttf"].slope == "italic" and d["AB_Gadget-VariableUpright.ttf"].slope == "upright"
 
 
 def test_your_overrides_file_settles_a_font_the_outlines_cannot(tmp_path, monkeypatch):

@@ -19,8 +19,8 @@ def test_the_acceptance_examples(raw, folder, stem):
 
 
 def test_a_vendor_prefix_underscore_is_kept():
-    assert sanitize_filename_stem("ABC_Arizona Mix-Variable") == "ABC_ArizonaMix-Variable"
-    assert sanitize_filename_stem("PP__Playground") == "PP_Playground"
+    assert sanitize_filename_stem("AB_Doodad Mix-Variable") == "AB_DoodadMix-Variable"
+    assert sanitize_filename_stem("AB__Probe") == "AB_Probe"
 
 
 def test_hyphens_are_kept_collapsed_and_trimmed_never_added():
@@ -43,6 +43,6 @@ def test_the_cap_is_200_and_leaves_no_dangling_hyphen():
 
 
 def test_periods_are_removed_anywhere():
-    assert sanitize_filename_stem("Lto.UnicoreLab-Variable") == "LtoUnicoreLab-Variable"
+    assert sanitize_filename_stem("Acme.SansLab-Variable") == "AcmeSansLab-Variable"
     assert sanitize_filename_stem(".Foo..Bar.") == "FooBar"
     assert sanitize_filename_stem("No.1-Regular") == "No1-Regular"

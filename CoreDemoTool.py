@@ -19,7 +19,7 @@ Subcommands:
 
 Examples:
     python core_demo_tool.py sorter /path/to/fonts/ --superfamily --info
-    python core_demo_tool.py parser "Helvetica-Bold.otf" "Times-Italic.ttf"
+    python core_demo_tool.py parser "Sample-Bold.otf" "Specimen-Italic.ttf"
     python core_demo_tool.py console
     python core_demo_tool.py all
 """
@@ -379,14 +379,14 @@ def demo_font_sorter(files: List[str], args: argparse.Namespace):
         cs.emit(f"{cs.WARNING_LABEL} No files provided, using dummy data")
         # Use dummy data
         example_paths = [
-            "/fonts/Helvetica-Regular.otf",
-            "/fonts/Helvetica-Bold.otf",
-            "/fonts/Helvetica-Italic.otf",
-            "/fonts/Helvetica-BoldItalic.otf",
-            "/fonts/Times-Roman.otf",
-            "/fonts/Times-Bold.otf",
-            "/fonts/Arial-Regular.ttf",
-            "/fonts/Arial-Bold.ttf",
+            "/fonts/Sample-Regular.otf",
+            "/fonts/Sample-Bold.otf",
+            "/fonts/Sample-Italic.otf",
+            "/fonts/Sample-BoldItalic.otf",
+            "/fonts/Specimen-Roman.otf",
+            "/fonts/Specimen-Bold.otf",
+            "/fonts/Demo-Regular.ttf",
+            "/fonts/Demo-Bold.ttf",
             "/fonts/AdobeGaramond-Regular.otf",
             "/fonts/AdobeGaramond-Bold.otf",
             "/fonts/AdobeGaramondPro-Regular.otf",
@@ -483,12 +483,12 @@ def demo_name_parser(files: List[str], args: argparse.Namespace):
         cs.emit(f"{cs.WARNING_LABEL} No files provided, using dummy data")
         # Use dummy data
         example_filenames = [
-            "QueenSansExtra-ExtralightItalic",
-            "KWAKGrotesk-ExtraBold",
+            "ProbeSansExtra-ExtralightItalic",
+            "ACMEGrotesk-ExtraBold",
             "UIUXKit-Regular",
             "ABCD-Bold",
             "NoHyphenName",
-            "HelveticaNeue-LightItalic",
+            "SampleNeue-LightItalic",
             "AdobeGaramondPro-BookItalic",
             "ABC_EFG-Regular",
             "ABC_EFGRegular-Bold",
@@ -521,8 +521,8 @@ def demo_name_parser(files: List[str], args: argparse.Namespace):
     )
 
     pascal_examples = [
-        "QueenSansExtra",
-        "KWAKGrotesk",
+        "ProbeSansExtra",
+        "ACMEGrotesk",
         "UIUXKit",
         "ABCD",
         "XMLHttpRequest",
@@ -578,11 +578,11 @@ def demo_file_collector(files: List[str], args: argparse.Namespace):
         cs.emit(f"\n{cs.WARNING_LABEL} No paths provided, showing example collection")
         # Show example collection
         example_paths = [
-            "/fonts/Helvetica-Regular.otf",
-            "/fonts/Helvetica-Bold.ttf",
+            "/fonts/Sample-Regular.otf",
+            "/fonts/Sample-Bold.ttf",
             "/fonts/README.txt",  # Should be filtered out
-            "/fonts/subdir/Arial.woff",
-            "/fonts/subdir/Arial.woff2",
+            "/fonts/subdir/Demo.woff",
+            "/fonts/subdir/Demo.woff2",
         ]
 
         cs.emit(f"{cs.INFO_LABEL} Example paths to collect:")
@@ -610,19 +610,19 @@ def demo_name_policies(files: List[str], args: argparse.Namespace):
 
     examples = [
         {
-            "family": "Helvetica",
+            "family": "Sample",
             "subfamily": "Bold",
             "slope": "Italic",
             "description": "ID1 (Family) - removes Regular, handles Bold",
         },
         {
-            "family": "Helvetica",
+            "family": "Sample",
             "subfamily": "Regular",
             "slope": None,
             "description": "ID1 (Family) - removes Regular",
         },
         {
-            "family": "Helvetica",
+            "family": "Sample",
             "subfamily": "Bold",
             "slope": "Italic",
             "description": "ID4 (Full) - includes all style info",
@@ -657,11 +657,11 @@ def demo_name_policies(files: List[str], args: argparse.Namespace):
     cs.emit(f"{cs.INFO_LABEL} {cs.fmt_smart_underline('PostScript Name Sanitization')}")
 
     ps_examples = [
-        "Helvetica-Bold",
-        "Helvetica Bold",  # Space should become hyphen
-        "Helvetica:Italic",  # Colon should be removed
-        "Helvetica/Path",  # Slash should be removed
-        "Helvetica*Bold",  # Asterisk should be removed
+        "Sample-Bold",
+        "Sample Bold",  # Space should become hyphen
+        "Sample:Italic",  # Colon should be removed
+        "Sample/Path",  # Slash should be removed
+        "Sample*Bold",  # Asterisk should be removed
     ]
 
     for example in ps_examples:
@@ -672,13 +672,13 @@ def demo_name_policies(files: List[str], args: argparse.Namespace):
     cs.emit(f"\n{cs.INFO_LABEL} {cs.fmt_smart_underline('Variable Token Stripping')}")
 
     var_examples = [
-        "Helvetica-Variable",
-        "Helvetica-VF",
-        "Helvetica-VariableItalic",
-        "Helvetica-VariableUpright",
-        "Helvetica-VariableRoman",
-        "Helvetica Variable Roman",
-        "Helvetica-VF-Bold",
+        "Sample-Variable",
+        "Sample-VF",
+        "Sample-VariableItalic",
+        "Sample-VariableUpright",
+        "Sample-VariableRoman",
+        "Sample Variable Roman",
+        "Sample-VF-Bold",
     ]
 
     for example in var_examples:
@@ -806,7 +806,7 @@ def create_parser():
         epilog="""
 Examples:
   python core_demo_tool.py sorter /path/to/fonts/ --superfamily --info
-  python core_demo_tool.py parser "Helvetica-Bold.otf" "Times-Italic.ttf"
+  python core_demo_tool.py parser "Sample-Bold.otf" "Specimen-Italic.ttf"
   python core_demo_tool.py collector /path/to/fonts/ --recursive
   python core_demo_tool.py console
   python core_demo_tool.py all
