@@ -1,8 +1,25 @@
 # FontCore
 
-Shared utilities for the font tools: console output, file collection, filename and name-table policies, TTX helpers. It keeps the tools consistent with each other (same look, same file-collection rules, same naming decisions).
+**Version 0.22.2** · [Docs](https://andrewsipe.github.io/FontCore/)
 
-Declutter / product-pass notes: see `PRODUCT_REFINEMENT_NOTES.md`.
+FontCore is the shared engine behind a small set of font tools for collecting and cleaning up fonts. You don't install it yourself: each tool carries its own copy of the parts it needs. It's what makes the tools look alike in the terminal and agree on how a font should be named.
+
+If you're here to clean up fonts, start with one of the tools below. If you want to know why a tool named a font the way it did, the [naming rules](https://andrewsipe.github.io/FontCore/naming-rules.html) page explains it, and the [run order](https://andrewsipe.github.io/FontCore/run-order.html) page says which tool to run when.
+
+## The tools
+
+| Tool | What it does |
+|---|---|
+| [FontCatalyst](https://github.com/andrewsipe/FontCatalyst) | Turns web fonts (WOFF, WOFF2) back into fonts you can install |
+| [Filename_Tools](https://github.com/andrewsipe/Filename_Tools) | Tidies filenames into one pattern |
+| [FileRenamer](https://github.com/andrewsipe/FileRenamer) | Renames font files from the names inside them, and sets aside duplicates |
+| [FontNameID](https://github.com/andrewsipe/FontNameID) | Fixes the names inside the fonts |
+| [FontFixer](https://github.com/andrewsipe/FontFixer) | Fixes italic, bold and other technical settings |
+| [Ebrium](https://github.com/andrewsipe/Ebrium) | Evens out line spacing across a family |
+
+The [run order](https://andrewsipe.github.io/FontCore/run-order.html) page explains why. For variable fonts, [VarFontStudio](https://github.com/andrewsipe/VarFontStudio) is a Mac app for the step after these: planning instances and their names.
+
+The rest of this page is for people changing FontCore itself. The reasons behind each naming decision are in [`DECISIONS.md`](DECISIONS.md), and product notes in `PRODUCT_REFINEMENT_NOTES.md`.
 
 ## How the tools use it
 
@@ -71,151 +88,18 @@ The words people read (help text, messages, prompts, docs) follow the rules in `
 
 Not on PyPI. A tool under development can use this checkout directly with `pip install -e ../FontCore`; released tools use their vendored copy instead.
 
-## Overview
-
-Modules live in `src/FontCore/` as `core_*.py`:
-
-- **Console styling** - Unified output formatting with rich text support
-- **File collection** - Font file discovery and filtering
-- **Font parsing** - Filename and metadata parsing utilities
-- **Name policies** - Font naming conventions and sanitization
-- **Error handling** - Consistent error tracking and reporting
-- **Font sorting** - Font family organization and sorting
-- **TTX operations** - XML-based font table manipulation
-
 ## Modules
 
-### `core_console_styles.py`
-Primary console output module providing:
-- `StatusIndicator` class for unified status messages
-- Formatted tables, panels, and progress bars
-- Color-coded labels (updated, unchanged, error, warning, etc.)
-- Automatic Rich library detection with fallback to plain text
+Every module lives in `src/FontCore/` as `core_*.py`. The [modules page](https://andrewsipe.github.io/FontCore/modules.html) lists what each one does, grouped by job: console output, finding and reading fonts, names, and tables and features.
 
-**Usage:**
 ```python
 import FontCore.core_console_styles as cs
-console = cs.get_console()
-cs.StatusIndicator("updated").add_message("File processed").emit(console)
-```
-
-### `core_file_collector.py`
-Font file discovery and collection:
-- Recursive directory scanning
-- Support for TTF, OTF, WOFF, WOFF2 formats
-- File filtering and validation
-- Iterator and list-based collection methods
-
-**Usage:**
-```python
 from FontCore.core_file_collector import collect_font_files
+from FontCore.core_filename_parts_parser import parse_filename
+
+parts = parse_filename("Probe-Bold.otf")
 fonts = collect_font_files("/path/to/fonts", recursive=True)
 ```
-
-### `core_filename_parts_parser.py`
-Parses font filenames into structured components:
-- Family name extraction
-- Style name parsing
-- Width, weight, and optical size detection
-- Variable font token handling
-
-**Usage:**
-```python
-from FontCore.core_filename_parts_parser import parse_filename
-parts = parse_filename("Helvetica-Bold.otf")
-# Returns: FontParts object with family, style, etc.
-```
-
-### `core_font_sorter.py`
-Font family organization and sorting:
-- Groups fonts by family
-- Sorts by weight, width, and style
-- Creates FontInfo objects for metadata access
-
-**Usage:**
-```python
-from FontCore.core_font_sorter import FontSorter, create_font_info_from_paths
-sorter = FontSorter()
-fonts = create_font_info_from_paths(["/path/to/font.otf"])
-sorted_families = sorter.sort_fonts(fonts)
-```
-
-### `core_name_policies.py`
-Font naming conventions and sanitization:
-- PostScript name generation
-- NameID table value builders
-- Unicode normalization
-- Variable font token stripping
-
-**Usage:**
-```python
-from FontCore.core_name_policies import build_id1, sanitize_postscript
-family_name = build_id1("Helvetica", "Bold")
-ps_name = sanitize_postscript("Helvetica-Bold")
-```
-
-### `core_ttx_table_io.py`
-TTX (XML) table manipulation:
-- Read/write font tables as XML
-- NameID record deduplication
-- Table validation and repair
-
-### `core_nameid_replacer_base.py`
-Base classes for NameID replacement scripts:
-- Common processing workflow
-- Statistics tracking
-- Error handling patterns
-
-### `core_error_handling.py`
-Error tracking and context management:
-- ErrorTracker class for batch operations
-- ErrorContext for detailed error reporting
-
-### `core_logging_config.py`
-Logging configuration:
-- Structured logging setup
-- Verbosity levels
-- Log file management
-
-### `core_string_utils.py`
-String manipulation utilities:
-- Empty string normalization
-- Non-empty string joining
-- Unicode handling
-
-### `core_variable_font_detection.py`
-Variable font detection and analysis:
-- Variable font identification
-- Axis extraction
-- Instance enumeration
-
-### `core_font_style_dictionaries.py`
-Style word dictionaries:
-- Width terms (Condensed, Extended, etc.)
-- Weight terms (Light, Bold, etc.)
-- Optical size terms
-- Compound word normalizations
-
-### Other modules
-
-| Module | Purpose |
-|---|---|
-| `core_cli_help.py` | Rich-styled `--help` building blocks shared by FontFixer, Ebrium and FontCatalyst |
-| `core_console_config.py` | Console theme, labels and settings used by `core_console_styles` |
-| `core_font_extension.py` | Detect the real font format from magic bytes; validate and fix file extensions |
-| `core_font_metadata.py` | Extract PostScript names, version, vendor ID and format from font files |
-| `core_font_utils.py` | Validate PostScript names; sanitize folder and filename strings |
-| `core_gpos_repair.py` | GPOS PairPos repairs needed by the fontTools varLib instancer |
-| `core_metadata_catalog.py` | Load and query typographer.com family metadata JSON catalogs |
-| `core_name_attribution.py` | Resolve copyright and trademark attribution from metadata and CLI overrides |
-| `core_nameid_allocator.py` | NameID audit and allocation for variable-font STAT/fvar editing |
-| `core_namerecord_matcher.py` | Match name records in TTX and binary fonts through one interface |
-| `core_namerecord_writer.py` | Silent, library-friendly writers for Windows English (3/1/0x409) name records |
-| `core_ot_label_reflow.py` | Scan, classify, remap and patch OpenType feature-label nameIDs in GSUB/GPOS |
-| `core_ot_label_scanner.py` | Walk GSUB/GPOS FeatureParams for feature-label nameIDs |
-| `core_ot_label_suggest.py` | Conservative stylistic-set label suggestions (returns `None` rather than guess) |
-| `core_stat_builder.py` | Write STAT axis values, fvar named instances and related name entries |
-| `core_variable_filename_parser.py` | Parse variable-font filenames into semantic slots (static-aligned and legacy dialects) |
 
 ## Demo Tool
 
@@ -224,16 +108,10 @@ Run `CoreDemoTool.py` from the FontCore repo root (with the package on `PYTHONPA
 ```bash
 PYTHONPATH=src python CoreDemoTool.py console
 PYTHONPATH=src python CoreDemoTool.py sorter /path/to/fonts/
-PYTHONPATH=src python CoreDemoTool.py parser "Helvetica-Bold.otf"
+PYTHONPATH=src python CoreDemoTool.py parser "Probe-Bold.otf"
 PYTHONPATH=src python CoreDemoTool.py all
 ```
 
 ## Usage in tools
 
-```python
-import FontCore.core_console_styles as cs
-from FontCore.core_file_collector import collect_font_files
-from FontCore.core_filename_parts_parser import parse_filename
-```
-
-Inside a tool this import resolves to the tool's own vendored `FontCore/` folder.
+Inside a tool, `import FontCore...` resolves to the tool's own vendored `FontCore/` folder.

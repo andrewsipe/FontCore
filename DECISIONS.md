@@ -356,7 +356,7 @@ Applies to the replacers that add a weight (4, 17, and `batch`):
 
 ## Name wins over the angle (2026-11-21)
 
-Tested on 1,539 FontVault fonts: 223 had a slant of 2 degrees or more with a plain upright name (`RoleSerifBanner-Regular` at 6.2).
+Tested on 1,539 FontVault fonts: 223 had a slant of 2 degrees or more with a plain upright name (one at 6.2).
 Comparing the angle across each family showed no reliable pattern (only 5 of 59 families had slope-named files that were clearly
 steeper), and most were scripts or slanted-by-design families.
 
@@ -368,7 +368,7 @@ steeper), and most were scripts or slanted-by-design families.
   and the tool prints a note. The flags decide only when the style says nothing.
 - **Flags** (fsSelection, macStyle) follow ID2, so they stay in step with it.
 - **SemiMono:** modifier + Mono joins like the width compounds, in the family and the style (`Semi Mono` -> `SemiMono`).
-- Known splits such as `S Sm` (ScreenSmart) and `3 D` are caught by the NameID find-and-replace script, not by the naming rules.
+- Known splits such as `Mega Type` (for MegaType) and `3 D` are caught by the NameID find-and-replace script, not by the naming rules.
 
 ## Weight overrides (2026-11-21)
 
@@ -458,20 +458,20 @@ words and the designer's slope word. Variable fonts have their own name engine (
   There is no `Slope` word and there are no axis counts.
 - **Collection:** a font with all four registered axes free (weight, width, optical size, slope) is a collection or super family:
   `ProbeCollection-Variable`.
-- **Weight words:** a locked weight is written in the family (`AugureStereoLight-WidthVariable`), **only when the filename already states it**.
-  The name table and `usWeightClass` are not evidence of a weight (Danfo says Regular in ID17 and looks Black; `usWeightClass` is 400 on 81% of
+- **Weight words:** a locked weight is written in the family (`ProbeLight-WidthVariable`), **only when the filename already states it**.
+  The name table and `usWeightClass` are not evidence of a weight (one font says Regular in ID17 and looks Black; `usWeightClass` is 400 on 81% of
   weight-less fonts). **`Regular` is a weight word here**: a locked Regular is a different font from a free weight, so
-  `AugureStereoRegular-WidthVariable` is not `AugureStereo-WidthVariable`. `Normal` is not read as a weight. A weight-less font whose filename
-  states no weight gets no weight word and no placeholder (`Danfo-CustomVariableUpright`): it reads as a free weight, which the tools report
+  `ProbeRegular-WidthVariable` is not `Probe-WidthVariable`. `Normal` is not read as a weight. A weight-less font whose filename
+  states no weight gets no weight word and no placeholder (`Probe-CustomVariableUpright`): it reads as a free weight, which the tools report
   as a warning for an optional review list, never as a prompt per font.
 - **A font with no free axes** at all is static in effect and is named as a static font, with a flag.
 - Examples: `Probe-Variable`, `Probe-VariableUpright`, `Probe-VariableItalic`, `Probe-WidthVariable`, `Probe-WidthVariableItalic`,
-  `AugureStereoLight-WidthVariable`, `AugureStereoLight-WidthVariableUpright`, `ProbeCondensed-VariableItalic`, `ProbeDisplay-Variable`,
+  `ProbeLight-WidthVariable`, `ProbeLight-WidthVariableUpright`, `ProbeCondensed-VariableItalic`, `ProbeDisplay-Variable`,
   `Probe-OpticalSizeCustomVariable`, `ProbeCollection-Variable`, `ProbeAlt-Variable`.
 
 **IDs** (`Variable` stays in the family name; ID16 and ID17 are always written because the vault list uses them):
 
-- ID16: the fixed family spec plus `Variable` ("Augure Stereo Light Variable").
+- ID16: the fixed family spec plus `Variable` ("Probe Light Variable").
 - ID1: ID16 plus the free extras and an angle word other than Italic.
 - ID17: the filename's words after the hyphen, spaced and without `Variable`, with the slope written out: `Upright`, the designer's word, or
   `Upright Italic` when the slope is free (bare `Variable` is "Upright Italic"; `WidthVariable` is "Width Upright Italic"). `Regular` never appears
@@ -484,7 +484,7 @@ words and the designer's slope word. Variable fonts have their own name engine (
 | `Probe-VariableItalic` | Probe Variable / Italic | Probe Variable | Italic | Probe Variable Italic |
 | `Probe-WidthVariableUpright` | Probe Variable Width / Regular | Probe Variable | Width Upright | Probe Variable Width Upright |
 | `Probe-CustomVariable` | Probe Variable Custom / Regular | Probe Variable | Custom Upright Italic | Probe Variable Custom Upright Italic |
-| `AugureStereoLight-WidthVariable` | Augure Stereo Light Variable Width / Regular | Augure Stereo Light Variable | Width Upright Italic | Augure Stereo Light Variable Width Upright Italic |
+| `ProbeLight-WidthVariable` | Probe Light Variable Width / Regular | Probe Light Variable | Width Upright Italic | Probe Light Variable Width Upright Italic |
 | `ProbeCollection-Variable` | Probe Collection Variable / Regular | Probe Collection Variable | Upright Italic | Probe Collection Variable Upright Italic |
 
 **Slope: how the builder decides** (checked against all 5,284 variable fonts in the vault):
@@ -505,7 +505,7 @@ Named instances are never used for ID17: the default instance would give two fil
 Two sanitizers in `core_font_utils.py`, not one:
 
 - `sanitize_folder_name` is for directories: forbidden characters and spaces become `_` ("Sharp Type" -> "Sharp_Type"); empty is "Unknown". Unchanged.
-- `sanitize_filename_stem` is for font filename stems. A single `-` is the family/subfamily hinge, so it never adds one: spaces are removed ("Foo Bar" -> "FooBar"), forbidden characters and periods are dropped ("Foo:Bar" -> "FooBar", "Lto.Unicore" -> "LtoUnicore"; a mid-name period reads as an extension), existing `-` and `_` are kept (runs collapsed, none at the ends), so a vendor prefix such as "ABC_" survives. Empty stays "".
+- `sanitize_filename_stem` is for font filename stems. A single `-` is the family/subfamily hinge, so it never adds one: spaces are removed ("Foo Bar" -> "FooBar"), forbidden characters and periods are dropped ("Foo:Bar" -> "FooBar", "Acme.Sans" -> "AcmeSans"; a mid-name period reads as an extension), existing `-` and `_` are kept (runs collapsed, none at the ends), so a vendor prefix such as "ABC_" survives. Empty stays "".
 
 
 ### Area 6: The console contract (`core_console_styles.py` and each tool's summary)

@@ -60,10 +60,10 @@
     <h2>How a filename is read</h2>
     <ul>
       <li>One hyphen separates the family from the style: <code>Family-Style</code>. A filename with no hyphen has no style to read.</li>
-      <li>Words break at a capital, a space, an underscore and a period: <code>Lto.UnicoreLab</code> reads as “Lto Unicore Lab”. A period inside a number stays (<code>1.2</code>).</li>
-      <li>A width or optical-size word at the end of a family is split off only where a new word starts. <code>ArizonaMixCompressed</code> gives the width Compressed, but <code>Mix</code> keeps its x and <code>Teletext</code> its text.</li>
+      <li>Words break at a capital, a space, an underscore and a period: <code>Acme.SansLab</code> reads as “Acme Sans Lab”. A period inside a number stays (<code>1.2</code>).</li>
+      <li>A width or optical-size word at the end of a family is split off only where a new word starts. <code>ProbeRemixCompressed</code> gives the width Compressed, but <code>Remix</code> keeps its x and <code>Subtext</code> its text.</li>
       <li>Names are built from the filename alone. Nothing from the old name records is kept, so running <code>-fp</code> twice gives the same names.</li>
-      <li>Filenames are plain ASCII, so accents are not in the names they build. Put them back with the find-and-replace step (<code>-F "Apercu" -R "Aperçu"</code>).</li>
+      <li>Filenames are plain ASCII, so accents are not in the names they build. Put them back with the find-and-replace step (<code>-F "Probe Cafe" -R "Probe Café"</code>).</li>
       <li>When a tool writes a filename, spaces and periods are removed and forbidden characters dropped; an existing hyphen or underscore stays, so a vendor prefix such as <code>ABC_</code> survives. Folder names are different: spaces become underscores.</li>
     </ul>
 
@@ -76,7 +76,7 @@
     <ul>
       <li><code>Variable</code> is the marker. Left of it, the free extra axes: <code>Width</code>, <code>OpticalSize</code>, then <code>Custom</code> for any unregistered axis.</li>
       <li>Right of it, a fixed slope: <code>Upright</code>, or the designer's own word (<code>Italic</code>, <code>Oblique</code>, <code>Backslant</code>…), kept as spelled. No word there means the slope is free.</li>
-      <li>A weight is written in the family only when the filename already states it (<code>AugureStereoLight-WidthVariable</code>). The name records and <code>usWeightClass</code> are not used for it.</li>
+      <li>A weight is written in the family only when the filename already states it (<code>ProbeLight-WidthVariable</code>). The name records and <code>usWeightClass</code> are not used for it.</li>
       <li>A font with all four registered axes free is a collection: <code>ProbeCollection-Variable</code>. A font with no free axes is named as a static font.</li>
     </ul>
     <table>
@@ -85,7 +85,7 @@
         <tr><td><code>Probe-Variable</code></td><td>Probe Variable / Regular</td><td>Probe Variable</td><td>Upright Italic</td><td>Probe Variable Upright Italic</td></tr>
         <tr><td><code>Probe-VariableItalic</code></td><td>Probe Variable / Italic</td><td>Probe Variable</td><td>Italic</td><td>Probe Variable Italic</td></tr>
         <tr><td><code>Probe-WidthVariableUpright</code></td><td>Probe Variable Width / Regular</td><td>Probe Variable</td><td>Width Upright</td><td>Probe Variable Width Upright</td></tr>
-        <tr><td><code>AugureStereoLight-WidthVariable</code></td><td>Augure Stereo Light Variable Width / Regular</td><td>Augure Stereo Light Variable</td><td>Width Upright Italic</td><td>Augure Stereo Light Variable Width Upright Italic</td></tr>
+        <tr><td><code>ProbeLight-WidthVariable</code></td><td>Probe Light Variable Width / Regular</td><td>Probe Light Variable</td><td>Width Upright Italic</td><td>Probe Light Variable Width Upright Italic</td></tr>
       </tbody>
     </table>
     <p>
@@ -126,7 +126,7 @@
     </div>
 
     <h2>Known splits are not fixed here</h2>
-    <p>Splits such as <code>S Sm</code> (ScreenSmart) or <code>3 D</code>, and accents, are handled by the NameID find-and-replace step (<code>fontnameid replace</code>), not by the rules above. Run it after every <code>-fp</code> pass, because <code>-fp</code> rebuilds the names from the filename.</p>
+    <p>Splits such as <code>Mega Type</code> for MegaType or <code>3 D</code>, and accents, are handled by the NameID find-and-replace step (<code>fontnameid replace</code>), not by the rules above. Run it after every <code>-fp</code> pass, because <code>-fp</code> rebuilds the names from the filename.</p>
   </main>
 
   <footer class="site-footer">

@@ -39,7 +39,7 @@
       <li><span class="term">filenametools</span>Tidy static filenames. The names are built from them in the next steps, so they come first. Variable files are left alone; <code>check</code> flags old variable forms.</li>
       <li><span class="term">fontrenamer --variable-only</span>Rename variable fonts to the house form, from the filename and the font's tables. Static files are left alone.</li>
       <li><span class="term">fontnameid batch NamesClean -fp</span>Rewrite name IDs 1 to 6, 16 and 17, building the family, style and full names from the filenames, and remove Mac and FontSquirrel records.</li>
-      <li><span class="term">fontnameid replace</span>Put back what a filename can't hold: accents (<code>-F "Apercu" -R "Aperçu"</code>) and joined words (<code>-F "Jet Brains" -R "JetBrains"</code>). Run it after every <code>-fp</code> pass, because <code>-fp</code> rebuilds those names.</li>
+      <li><span class="term">fontnameid replace</span>Put back what a filename can't hold: accents (<code>-F "Probe Cafe" -R "Probe Café"</code>) and joined words (<code>-F "Mega Type" -R "MegaType"</code>). Run it after every <code>-fp</code> pass, because <code>-fp</code> rebuilds those names.</li>
       <li><span class="term">fontfixer</span>Decide each font Upright or Italic and set the flags, italic angle and caret to match. It also brings the style name (ID 2) in line with its flags, so it goes after the naming steps.</li>
       <li><span class="term">ebrium</span>Set vertical metrics. It groups fonts by typographic family (ID 16), so it goes last, once the names are final.</li>
     </ol>
