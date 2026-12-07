@@ -270,3 +270,47 @@ def test_gather_evidence_records_the_name_it_was_given(tmp_path):
     path = _saved(tmp_path, "tmp_0001.ttf")
     assert gather_evidence(path, "Foo-VariableItalic.ttf").name == "Foo-VariableItalic.ttf"
     assert gather_evidence(path).name == "tmp_0001.ttf"
+
+
+def fam(name, **kw):
+    return ev(name, family="/fonts|probe", **kw)
+
+
+def _probe_family(*extra):
+    """A gentle italic family (a sloped roman measuring about 2.4 degrees) whose Bold and Medium uprights are not here."""
+    return by_name(resolve_slopes([
+        fam("Probe-Regular.otf", lean=0.0), fam("Probe-Italic.otf", names_italic=True, bits_italic=True, lean=2.7),
+        fam("Probe-Black.otf", lean=1.7), fam("Probe-BlackItalic.otf", names_italic=True, bits_italic=True, lean=2.4),
+        *extra,
+    ]))
+
+
+def test_a_lone_italic_that_leans_like_its_familys_italics_is_an_italic_without_its_upright():
+    # the flags were cleared by an earlier run: the filename and names still say italic
+    d = _probe_family(fam("Probe-BoldItalic.otf", names_italic=True, lean=2.43))["Probe-BoldItalic.otf"]
+    assert d.slope == "italic" and d.role == "lone" and d.confidence == "medium" and not d.review
+    assert d.differs == ("bits",)
+
+
+def test_a_lone_italic_named_font_that_leans_like_its_familys_uprights_stays_upright():
+    d = _probe_family(fam("Probe-ScriptItalic.otf", names_italic=True, bits_italic=True, lean=0.8))["Probe-ScriptItalic.otf"]
+    assert d.slope == "upright"
+    steep = by_name(resolve_slopes([
+        fam("Probe-Regular.otf", lean=0.0), fam("Probe-Italic.otf", names_italic=True, lean=12.0),
+        fam("Probe-SwashItalic.otf", names_italic=True, bits_italic=True, lean=2.0),
+    ]))
+    assert steep["Probe-SwashItalic.otf"].slope == "upright"  # 2 degrees is nearer the upright's 0 than the italic's 12
+
+
+def test_the_family_rule_needs_the_filename_and_names_and_a_family_that_pairs():
+    d = _probe_family(fam("Probe-Bold.otf", names_italic=True, bits_italic=True, lean=2.43))["Probe-Bold.otf"]
+    assert d.slope == "upright"  # the filename does not say italic
+    d = _probe_family(fam("Probe-BoldItalic.otf", lean=2.43))["Probe-BoldItalic.otf"]
+    assert d.slope == "upright"  # the names do not say italic
+    d = _probe_family(fam("Probe-BoldItalic.otf", names_italic=True, lean=2.43, stat="upright"))["Probe-BoldItalic.otf"]
+    assert d.slope == "upright"  # STAT says upright
+    other = by_name(resolve_slopes([
+        fam("Probe-Regular.otf", lean=0.0), fam("Probe-Italic.otf", names_italic=True, lean=2.7),
+        ev("Acme-BoldItalic.otf", family="/fonts|acme", names_italic=True, lean=2.43),
+    ]))
+    assert other["Acme-BoldItalic.otf"].slope == "upright"  # another family's italics say nothing about this one
