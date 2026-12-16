@@ -122,7 +122,6 @@ def survey(path: str):
                 free.append(f"{ax.axisTag}:{num(ax.minValue)}-{num(ax.defaultValue)}-{num(ax.maxValue)}")
             else:
                 locked.append(f"{ax.axisTag}={num(ax.defaultValue)}")
-        free_tags = [f.split(":")[0] for f in free]
         row["fvar_axes"] = len(every)
         row["free_axes"] = " ".join(free)
         row["n_free"] = len(free)
