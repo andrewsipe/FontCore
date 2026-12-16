@@ -231,3 +231,20 @@ def test_error_summary_does_not_shout():
     text = info.to_log_message()
     assert "Recoverable: no" in text
     assert "Recoverable: NO" not in text
+
+
+def test_a_font_that_cant_be_saved_isnt_reported_as_having_no_mac_records(tmp_path, capsys):
+    font = _font(tmp_path / "Probe-Regular.ttf", mac=True)
+    font.chmod(0o444)  # read-only: removing the records can't be saved
+    args = SimpleNamespace(
+        dry_run=False, yes=True, recursive=False, filename_parser=False,
+        delete_mac_records=True, empty_fields_only=False,
+    )
+    try:
+        result = run_workflow([str(font)], args, lambda *a, **k: False, "T", 8, "Manufacturer", [])
+    finally:
+        font.chmod(0o644)
+    out = " ".join(capsys.readouterr().out.split())
+    assert "Couldn't remove Mac name records" in out
+    assert "No Mac name records found" not in out
+    assert any("Mac name records" in e["message"] for e in result["error_messages"])
