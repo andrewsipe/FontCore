@@ -33,3 +33,9 @@ def test_a_hyphenated_name_with_spaces_in_the_family():
 
 def test_a_name_without_a_hyphen_is_all_family():
     assert split_family_subfamily("Walkway Expand Bold.otf") == ("Walkway Expand Bold", "")
+
+
+def test_punctuation_before_an_underscore_leaves_one_space():
+    assert format_pascal_words("Font!_Name") == "Font! Name"
+    assert format_pascal_words("Hey?_You") == "Hey? You"
+    assert format_pascal_words("A(B)_C") == "A (B) C"
