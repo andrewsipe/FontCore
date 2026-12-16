@@ -27,11 +27,11 @@ from FontCore.core_variable_filename_parser import (
 @pytest.mark.parametrize(
     "filename,root,optical,width,slope,bespoke,dialect",
     [
-        ("Roslindale-Variable.ttf", "Roslindale", None, None, None, None, "static_aligned"),
-        ("RoslindaleText-Variable.ttf", "Roslindale", "Text", None, None, None, "static_aligned"),
+        ("Mockup-Variable.ttf", "Mockup", None, None, None, None, "static_aligned"),
+        ("MockupText-Variable.ttf", "Mockup", "Text", None, None, None, "static_aligned"),
         (
-            "RoslindaleDisplayCondensed-Variable.ttf",
-            "Roslindale",
+            "MockupDisplayCondensed-Variable.ttf",
+            "Mockup",
             "Display",
             "Condensed",
             None,
@@ -106,13 +106,13 @@ def test_parse_variable_filename_fixtures(
 @pytest.mark.parametrize(
     "filename,id1,id4,id16,id17",
     [
-        ("Roslindale-Variable.ttf", "Roslindale Variable", "Roslindale Variable Upright Italic", "Roslindale Variable", "Upright Italic"),
-        ("RoslindaleText-Variable.ttf", "Roslindale Text Variable", "Roslindale Text Variable Upright Italic", "Roslindale Text Variable", "Upright Italic"),
+        ("Mockup-Variable.ttf", "Mockup Variable", "Mockup Variable Upright Italic", "Mockup Variable", "Upright Italic"),
+        ("MockupText-Variable.ttf", "Mockup Text Variable", "Mockup Text Variable Upright Italic", "Mockup Text Variable", "Upright Italic"),
         (
-            "RoslindaleDisplayCondensed-Variable.ttf",
-            "Roslindale Display Condensed Variable",
-            "Roslindale Display Condensed Variable Upright Italic",
-            "Roslindale Display Condensed Variable",
+            "MockupDisplayCondensed-Variable.ttf",
+            "Mockup Display Condensed Variable",
+            "Mockup Display Condensed Variable Upright Italic",
+            "Mockup Display Condensed Variable",
             "Upright Italic",
         ),
         ("ReaderProCondensed-Variable.ttf", "Reader Pro Condensed Variable", "Reader Pro Condensed Variable Upright Italic", "Reader Pro Condensed Variable", "Upright Italic"),
@@ -164,10 +164,10 @@ def test_probe_stereo_weight_grid_invalid():
 
 
 def test_inverted_vendor_pattern():
-    slots = parse_variable_filename("BrisbaneVariable-Regular.ttf")
+    slots = parse_variable_filename("SpecimenVariable-Regular.ttf")
     assert slots is not None
     assert slots.dialect == VariableFilenameDialect.INVERTED
-    assert slots.root_family == "Brisbane"
+    assert slots.root_family == "Specimen"
     assert any("inverted" in w.lower() for w in slots.warnings)
 
 
@@ -178,7 +178,7 @@ def test_non_variable_returns_none():
 @pytest.mark.parametrize(
     "stem,expected",
     [
-        ("Roslindale-Variable", True),
+        ("Mockup-Variable", True),
         ("FixtureNeue-VariableItalic", True),
         ("ReaderPro-CondensedVariable", True),
         ("Sample-Bold", False),
@@ -197,7 +197,7 @@ def test_filename_has_variable_marker(stem, expected):
         ("FL_Rare-VariableItalic.ttf", "FL_Rare-VariableItalic"),
         ("FL_RareText-VariableRoman.ttf", "FL_RareText-VariableUpright"),
         ("FL_RareText-VariableUpright.ttf", "FL_RareText-VariableUpright"),
-        ("RoslindaleText-Variable.ttf", "RoslindaleText-Variable"),
+        ("MockupText-Variable.ttf", "MockupText-Variable"),
     ],
 )
 def test_format_variable_filename(filename, expected_stem):

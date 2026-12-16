@@ -27,20 +27,20 @@ def _fixture(name: str) -> Path:
 
 
 def test_load_catalog_valid():
-    doc = load_catalog(_fixture("blk-algo.json"))
-    assert doc["family"]["slug"] == "blk-algo"
+    doc = load_catalog(_fixture("blk-dummy.json"))
+    assert doc["family"]["slug"] == "blk-dummy"
 
 
 def test_catalog_name_values_extracts_all_direct_ids():
-    doc = load_catalog(_fixture("blk-algo.json"))
+    doc = load_catalog(_fixture("blk-dummy.json"))
     values = catalog_name_values(doc, [8, 9, 10])
     assert values[8] == "Black[Foundry]"
     assert values[9] == "Michel Derre & FONTYOU"
-    assert values[10].startswith("Algo FY")
+    assert values[10].startswith("Dummy FY")
 
 
 def test_catalog_name_values_skips_missing_designer():
-    doc = load_catalog(_fixture("blk-grtsk.json"))
+    doc = load_catalog(_fixture("blk-gadget.json"))
     values = catalog_name_values(doc, [8, 9, 10])
     assert 8 in values
     assert 9 not in values
@@ -73,10 +73,10 @@ def test_resolve_catalog_path_metadata_parent(tmp_path: Path):
     lib = tmp_path / "metadata"
     site = lib / "typographer"
     site.mkdir(parents=True)
-    catalog = site / "blk-algo.json"
-    catalog.write_text(_fixture("blk-algo.json").read_text(encoding="utf-8"))
+    catalog = site / "blk-dummy.json"
+    catalog.write_text(_fixture("blk-dummy.json").read_text(encoding="utf-8"))
 
-    resolved = resolve_catalog_path("blk-algo", library_root=lib)
+    resolved = resolve_catalog_path("blk-dummy", library_root=lib)
     assert resolved == catalog
 
 
@@ -84,15 +84,15 @@ def test_resolve_catalog_path_typographer_dir(tmp_path: Path):
     """--library-dir may point at typographer/ directly."""
     site = tmp_path / "metadata" / "typographer"
     site.mkdir(parents=True)
-    catalog = site / "blk-algo.json"
-    catalog.write_text(_fixture("blk-algo.json").read_text(encoding="utf-8"))
+    catalog = site / "blk-dummy.json"
+    catalog.write_text(_fixture("blk-dummy.json").read_text(encoding="utf-8"))
 
-    resolved = resolve_catalog_path("blk-algo", library_root=site)
+    resolved = resolve_catalog_path("blk-dummy", library_root=site)
     assert resolved == catalog
 
 
 def test_resolve_catalog_path_explicit_file():
-    path = _fixture("blk-algo.json")
+    path = _fixture("blk-dummy.json")
     assert resolve_catalog_path(str(path)) == path
 
 
@@ -111,15 +111,15 @@ def test_family_pascal_name():
 def test_catalog_index_match_filename(tmp_path: Path):
     site = tmp_path / "typographer"
     site.mkdir(parents=True)
-    for slug, name in (("drt-amica", "Amica"), ("drt-alight-slab", "Alight Slab")):
-        doc = json.loads(_fixture("blk-algo.json").read_text(encoding="utf-8"))
+    for slug, name in (("drt-tinker", "Tinker"), ("drt-alight-slab", "Alight Slab")):
+        doc = json.loads(_fixture("blk-dummy.json").read_text(encoding="utf-8"))
         doc["family"]["slug"] = slug
         doc["family"]["name"] = name
         doc["family"]["typographer_id"] = slug.replace("-", ":", 1)
         (site / f"{slug}.json").write_text(json.dumps(doc), encoding="utf-8")
 
     index = CatalogIndex.load(site)
-    assert index.match_filename("Amica-Bold.woff2").slug == "drt-amica"
+    assert index.match_filename("Tinker-Bold.woff2").slug == "drt-tinker"
     assert index.match_filename("AlightSlab-Regular.woff2").slug == "drt-alight-slab"
     assert index.match_filename("GelatoFresco-Regular.woff2") is None
 
@@ -127,15 +127,15 @@ def test_catalog_index_match_filename(tmp_path: Path):
 def test_catalog_index_match_typographer_id(tmp_path: Path):
     site = tmp_path / "typographer"
     site.mkdir(parents=True)
-    doc = json.loads(_fixture("blk-algo.json").read_text(encoding="utf-8"))
-    doc["family"]["slug"] = "drt-amica"
-    doc["family"]["name"] = "Amica"
-    doc["family"]["typographer_id"] = "drt:amica"
-    (site / "drt-amica.json").write_text(json.dumps(doc), encoding="utf-8")
+    doc = json.loads(_fixture("blk-dummy.json").read_text(encoding="utf-8"))
+    doc["family"]["slug"] = "drt-tinker"
+    doc["family"]["name"] = "Tinker"
+    doc["family"]["typographer_id"] = "drt:tinker"
+    (site / "drt-tinker.json").write_text(json.dumps(doc), encoding="utf-8")
 
     index = CatalogIndex.load(site)
-    assert index.match_typographer_id("drt:amica").slug == "drt-amica"
-    assert index.match_typographer_id("DRT:AMICA").slug == "drt-amica"
+    assert index.match_typographer_id("drt:tinker").slug == "drt-tinker"
+    assert index.match_typographer_id("DRT:TINKER").slug == "drt-tinker"
     assert index.match_typographer_id("drt:unknown") is None
     assert index.match_typographer_id("") is None
 
@@ -143,29 +143,29 @@ def test_catalog_index_match_typographer_id(tmp_path: Path):
 def test_catalog_index_assign_files(tmp_path: Path):
     site = tmp_path / "typographer"
     site.mkdir(parents=True)
-    doc = json.loads(_fixture("blk-algo.json").read_text(encoding="utf-8"))
-    doc["family"]["slug"] = "drt-amica"
-    doc["family"]["name"] = "Amica"
-    (site / "drt-amica.json").write_text(json.dumps(doc), encoding="utf-8")
+    doc = json.loads(_fixture("blk-dummy.json").read_text(encoding="utf-8"))
+    doc["family"]["slug"] = "drt-tinker"
+    doc["family"]["name"] = "Tinker"
+    (site / "drt-tinker.json").write_text(json.dumps(doc), encoding="utf-8")
 
     index = CatalogIndex.load(site)
     grouped, unmatched = index.assign_files(
-        ["Amica-Bold.woff2", "Amica-Regular.woff2", "Unknown-Regular.woff2"]
+        ["Tinker-Bold.woff2", "Tinker-Regular.woff2", "Unknown-Regular.woff2"]
     )
-    assert grouped == {"drt-amica": ["Amica-Bold.woff2", "Amica-Regular.woff2"]}
+    assert grouped == {"drt-tinker": ["Tinker-Bold.woff2", "Tinker-Regular.woff2"]}
     assert unmatched == ["Unknown-Regular.woff2"]
 
 
 def test_catalog_index_slug_prefix_filter(tmp_path: Path):
     site = tmp_path / "typographer"
     site.mkdir(parents=True)
-    for slug, name in (("drt-amica", "Amica"), ("blk-algo", "Algo")):
-        doc = json.loads(_fixture("blk-algo.json").read_text(encoding="utf-8"))
+    for slug, name in (("drt-tinker", "Tinker"), ("blk-dummy", "Dummy")):
+        doc = json.loads(_fixture("blk-dummy.json").read_text(encoding="utf-8"))
         doc["family"]["slug"] = slug
         doc["family"]["name"] = name
         (site / f"{slug}.json").write_text(json.dumps(doc), encoding="utf-8")
 
     index = CatalogIndex.load(site, slug_prefix="drt")
     assert len(index) == 1
-    assert index.match_filename("Amica-Bold.woff2").slug == "drt-amica"
-    assert index.match_filename("Algo-Regular.woff2") is None
+    assert index.match_filename("Tinker-Bold.woff2").slug == "drt-tinker"
+    assert index.match_filename("Dummy-Regular.woff2") is None

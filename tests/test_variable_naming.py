@@ -248,7 +248,7 @@ def test_a_real_ital_axis_with_an_upright_default_stays_free(tmp_path):
 
 
 def test_italic_flags_on_a_font_that_does_not_lean_keep_an_upright_filename(tmp_path):
-    # NaraCursive: ID2 and the flags say Italic, ID17 says Cursive, the angle is 0; the family is the Cursive one
+    # TinkerCursive: ID2 and the flags say Italic, ID17 says Cursive, the angle is 0; the family is the Cursive one
     font = make(style="Italic", italic_bits=True, id17="Cursive")
     assert stem(resolve(font, tmp_path, "ProbeCursive-VariableUpright.ttf")) == "ProbeCursive-VariableUpright"
     # a filename that does not say Upright, on a family that does not repeat the word, is still read from the tables
@@ -276,17 +276,17 @@ def test_a_locked_regular_the_filename_states_is_written(tmp_path):
 
 def test_a_weight_in_a_plain_filename_counts_when_the_font_has_no_weight_axis(tmp_path):
     font = make(axes=(("GRAD", -50, 0, 100),), style="Italic", italic_bits=True)
-    assert stem(resolve(font, tmp_path, "Lacano-Light.ttf")) == "LacanoLight-CustomVariableItalic"
+    assert stem(resolve(font, tmp_path, "Dummy-Light.ttf")) == "DummyLight-CustomVariableItalic"
 
 
 def test_a_plain_regular_is_the_default_style_word_not_a_locked_weight(tmp_path):
     font = make(axes=(("GRAD", -50, 0, 100),), style="Italic", italic_bits=True)
-    assert stem(resolve(font, tmp_path, "Lacano-Regular.ttf")) == "Lacano-CustomVariableItalic"
-    assert stem(resolve(font, tmp_path, "Lacano-Normal.ttf")) == "Lacano-CustomVariableItalic"
+    assert stem(resolve(font, tmp_path, "Dummy-Regular.ttf")) == "Dummy-CustomVariableItalic"
+    assert stem(resolve(font, tmp_path, "Dummy-Normal.ttf")) == "Dummy-CustomVariableItalic"
 
 
 def test_a_weight_in_a_plain_filename_is_ignored_when_the_font_has_a_free_weight_axis(tmp_path):
-    assert stem(resolve(make(), tmp_path, "Lacano-Regular.ttf")) == "Lacano-VariableUpright"
+    assert stem(resolve(make(), tmp_path, "Dummy-Regular.ttf")) == "Dummy-VariableUpright"
 
 
 def test_a_weight_less_font_with_no_weight_in_its_filename_gets_none_and_no_placeholder(tmp_path):

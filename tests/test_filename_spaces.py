@@ -1,4 +1,4 @@
-"""Filenames that already contain spaces split at the spaces; the bench found 'Walkway Expand Bold'
+"""Filenames that already contain spaces split at the spaces; the bench found 'Gadget Expand Bold'
 becoming 'W alkway  E xpand  Bold' because the PascalCase splitter was fed text that was already spaced."""
 
 from __future__ import annotations
@@ -11,11 +11,11 @@ from FontCore.core_filename_parts_parser import format_pascal_words, parse_filen
 @pytest.mark.parametrize(
     "value, expected",
     [
-        ("Walkway Expand Bold", "Walkway Expand Bold"),
+        ("Gadget Expand Bold", "Gadget Expand Bold"),
         ("Specimen Serif Cyr Bold Italic", "Specimen Serif Cyr Bold Italic"),
-        ("Unique Light ITALIC", "Unique Light ITALIC"),
-        ("Wacky Action BTN Bold", "Wacky Action BTN Bold"),
-        ("Walkway UltraExpand", "Walkway Ultra Expand"),
+        ("Mockup Light ITALIC", "Mockup Light ITALIC"),
+        ("Doodad Action BTN Bold", "Doodad Action BTN Bold"),
+        ("Gadget UltraExpand", "Gadget Ultra Expand"),
         ("Probe  Sans", "Probe Sans"),
         ("ProbeSans", "Probe Sans"),
         ("ABC_EFGRegular", "ABC EFG Regular"),
@@ -32,7 +32,7 @@ def test_a_hyphenated_name_with_spaces_in_the_family():
 
 
 def test_a_name_without_a_hyphen_is_all_family():
-    assert split_family_subfamily("Walkway Expand Bold.otf") == ("Walkway Expand Bold", "")
+    assert split_family_subfamily("Gadget Expand Bold.otf") == ("Gadget Expand Bold", "")
 
 
 def test_punctuation_before_an_underscore_leaves_one_space():

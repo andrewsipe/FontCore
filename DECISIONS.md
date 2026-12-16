@@ -328,7 +328,7 @@ decided by three checks in this order: **name, flag, angle.**
 
 ### Proposed (revised 2026-11-21): where a missing Regular goes
 
-Evidence: the Bitcount Grid family names its fonts `Bitcount Grid Double Regular Circle Italic`, `... Regular Line Square Italic`,
+Evidence: the Gadget Grid family names its fonts `Gadget Grid Double Regular Circle Italic`, `... Regular Line Square Italic`,
 `... Regular Plus Italic`. The weight sits right after the family and width, **before** the bespoke modifiers (Circle, Line,
 Square, Plus) and the slope. A rule that puts Regular next to the slope would get all five wrong.
 

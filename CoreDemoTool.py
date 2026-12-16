@@ -172,18 +172,18 @@ def demo_console_styles():
         if cs.RICH_AVAILABLE
         else "=== Real-World Usage Examples ==="
     )
-    cs.emit(f"{cs.PARSING_LABEL} {cs.fmt_file_compact('/fonts/Kalliope-Bold.otf')}")
+    cs.emit(f"{cs.PARSING_LABEL} {cs.fmt_file_compact('/fonts/Probe-Bold.otf')}")
     cs.emit(
-        f"{cs.UPDATED_LABEL} {cs.fmt_field('nameID', 1)} in {cs.fmt_file_compact('/fonts/Kalliope-Bold.otf')}: {cs.fmt_change('Kalliope Bold', 'Kalliope')}"
+        f"{cs.UPDATED_LABEL} {cs.fmt_field('nameID', 1)} in {cs.fmt_file_compact('/fonts/Probe-Bold.otf')}: {cs.fmt_change('Probe Bold', 'Probe')}"
     )
     cs.emit(
-        f"{cs.UPDATED_LABEL} {cs.fmt_field('nameID', 3)} in {cs.fmt_file_compact('/fonts/Kalliope-Bold.otf')}: {cs.fmt_change('1.000;UKWN;Kalliope-Bold', '2.000;CSTM;Kalliope-Bold')}"
+        f"{cs.UPDATED_LABEL} {cs.fmt_field('nameID', 3)} in {cs.fmt_file_compact('/fonts/Probe-Bold.otf')}: {cs.fmt_change('1.000;UKWN;Probe-Bold', '2.000;CSTM;Probe-Bold')}"
     )
     cs.emit(
-        f"{cs.UNCHANGED_LABEL} {cs.fmt_field('nameID', 4)} in {cs.fmt_file_compact('/fonts/Kalliope-Bold.otf')}"
+        f"{cs.UNCHANGED_LABEL} {cs.fmt_field('nameID', 4)} in {cs.fmt_file_compact('/fonts/Probe-Bold.otf')}"
     )
     cs.emit(
-        f"{cs.SAVED_LABEL} Changes written to {cs.fmt_file_compact('/fonts/Kalliope-Bold.otf')}"
+        f"{cs.SAVED_LABEL} Changes written to {cs.fmt_file_compact('/fonts/Probe-Bold.otf')}"
     )
     cs.emit("")
 
@@ -226,11 +226,11 @@ def demo_console_styles():
             table.add_column("nameID", style="cyan", justify="right")
             table.add_column("Description", style="grey100")
             table.add_column("Value", style="green")
-            table.add_row("1", "Font Family", "Kalliope")
+            table.add_row("1", "Font Family", "Probe")
             table.add_row("2", "Font Subfamily", "Bold")
-            table.add_row("3", "Unique ID", "2.000;CSTM;Kalliope-Bold")
-            table.add_row("4", "Full Font Name", "Kalliope Bold")
-            table.add_row("6", "PostScript Name", "Kalliope-Bold")
+            table.add_row("3", "Unique ID", "2.000;CSTM;Probe-Bold")
+            table.add_row("4", "Full Font Name", "Probe Bold")
+            table.add_row("6", "PostScript Name", "Probe-Bold")
             console.print(table)
         cs.emit("")
 
@@ -691,8 +691,8 @@ def demo_name_policies(files: List[str], args: argparse.Namespace):
     )
 
     vf_examples = [
-        "Roslindale-Variable.ttf",
-        "RoslindaleText-Variable.ttf",
+        "Mockup-Variable.ttf",
+        "MockupText-Variable.ttf",
         "ReaderProCondensed-Variable.ttf",
         "ReaderPro-CondensedVariable.ttf",
         "FL_RareText-VariableUpright.ttf",

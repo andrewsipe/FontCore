@@ -20,7 +20,7 @@ def test_fp_enabled(fp, expected):
 
 
 def test_no_hyphen_is_skipped_with_a_message():
-    msg = no_style_skip_reason("/fonts/Walkway Expand Bold.otf", args(""))
+    msg = no_style_skip_reason("/fonts/Gadget Expand Bold.otf", args(""))
     assert msg and "hyphen" in msg and "filenametools regular" in msg
 
 
@@ -34,13 +34,13 @@ def test_a_hyphen_with_nothing_after_it_is_skipped():
 
 
 def test_nothing_is_skipped_when_fp_is_off():
-    assert no_style_skip_reason("/fonts/Walkway Expand Bold.otf", args(None)) is None
-    assert no_style_skip_reason("/fonts/Walkway Expand Bold.otf", args(False)) is None
+    assert no_style_skip_reason("/fonts/Gadget Expand Bold.otf", args(None)) is None
+    assert no_style_skip_reason("/fonts/Gadget Expand Bold.otf", args(False)) is None
 
 
 def test_unknown_weight_note_names_the_words():
-    note = unknown_weight_note("/fonts/Kiwari-Air.otf", args(""))
+    note = unknown_weight_note("/fonts/Widget-Air.otf", args(""))
     assert note and "Air" in note and "Regular was not added" in note
-    assert unknown_weight_note("/fonts/Kiwari-Bold.otf", args("")) is None
-    assert unknown_weight_note("/fonts/Kiwari-Italic.otf", args("")) is None
-    assert unknown_weight_note("/fonts/Kiwari-Air.otf", args(None)) is None
+    assert unknown_weight_note("/fonts/Widget-Bold.otf", args("")) is None
+    assert unknown_weight_note("/fonts/Widget-Italic.otf", args("")) is None
+    assert unknown_weight_note("/fonts/Widget-Air.otf", args(None)) is None

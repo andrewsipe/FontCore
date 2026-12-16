@@ -25,8 +25,8 @@ def test_a_family_name_that_only_looks_like_a_slope_word_is_not_one():
 
 
 def test_a_lone_font_is_upright_even_when_its_names_say_italic():
-    d = by_name(resolve_slopes([ev("Littlebit-CustomVariableUpright.ttf", names_italic=True, bits_italic=True, lean=6.5)]))
-    x = d["Littlebit-CustomVariableUpright.ttf"]
+    d = by_name(resolve_slopes([ev("Doodad-CustomVariableUpright.ttf", names_italic=True, bits_italic=True, lean=6.5)]))
+    x = d["Doodad-CustomVariableUpright.ttf"]
     assert x.slope == "upright" and x.role == "lone" and x.review
     assert set(x.differs) == {"bits", "names"}
 
@@ -81,8 +81,8 @@ def test_in_a_group_of_three_the_upright_is_the_baseline_and_each_other_file_is_
 
 
 def test_a_cursive_that_leans_like_the_upright_is_an_upright_alternate_and_one_that_leans_is_an_italic_alternate():
-    d = by_name(resolve_slopes([ev("Nara-VariableUpright.ttf", lean=0), ev("Nara-VariableItalic.ttf", lean=12), ev("Nara-VariableCursive.ttf", lean=0.4)]))
-    assert d["Nara-VariableCursive.ttf"].slope == "upright" and not d["Nara-VariableCursive.ttf"].review
+    d = by_name(resolve_slopes([ev("Tinker-VariableUpright.ttf", lean=0), ev("Tinker-VariableItalic.ttf", lean=12), ev("Tinker-VariableCursive.ttf", lean=0.4)]))
+    assert d["Tinker-VariableCursive.ttf"].slope == "upright" and not d["Tinker-VariableCursive.ttf"].review
     d = by_name(resolve_slopes([ev("Control-VariableUpright.ttf", lean=0), ev("Control-VariableItalic.ttf", lean=12), ev("Control-VariableCursive.ttf", lean=20)]))
     assert d["Control-VariableCursive.ttf"].slope == "italic" and d["Control-VariableItalic.ttf"].slope == "italic"
 
@@ -122,7 +122,7 @@ def test_two_slanted_files_with_the_same_word_are_a_duplicate_for_a_person():
 
 
 def test_a_lone_stat_italic_with_an_upright_filename_and_upright_outlines_is_upright():
-    d = resolve_slopes([ev("NaraCursive-VariableUpright.ttf", stat="italic", lean=0.0, names_italic=True, bits_italic=True)])[0]
+    d = resolve_slopes([ev("TinkerCursive-VariableUpright.ttf", stat="italic", lean=0.0, names_italic=True, bits_italic=True)])[0]
     assert d.slope == "upright" and not d.review and d.confidence == "medium"
 
 
@@ -154,10 +154,10 @@ def test_your_overrides_file_settles_a_font_the_outlines_cannot(tmp_path, monkey
     from FontCore.core_slope_resolver import load_overrides
 
     f = tmp_path / "slope_overrides.txt"
-    f.write_text("# bitmap fonts\nLittlebit*   upright\nBad line\nSomething-* sideways\n")
+    f.write_text("# bitmap fonts\nDoodad*   upright\nBad line\nSomething-* sideways\n")
     monkeypatch.setenv("FONTCORE_SLOPE_OVERRIDES", str(f))
-    assert load_overrides() == [("Littlebit*", "upright")]
-    d = resolve_slopes([ev("LittlebitDotty-CustomVariableUpright.ttf", names_italic=True, bits_italic=True, lean=6.5)])[0]
+    assert load_overrides() == [("Doodad*", "upright")]
+    d = resolve_slopes([ev("DoodadDotty-CustomVariableUpright.ttf", names_italic=True, bits_italic=True, lean=6.5)])[0]
     assert d.slope == "upright" and not d.review and d.confidence == "high"
     assert "overrides" in d.reasons[0] and set(d.differs) == {"bits", "names"}
     assert resolve_slopes([ev("Other-VariableUpright.ttf", lean=0)])[0].reasons != d.reasons
@@ -226,7 +226,7 @@ def test_gather_evidence_reads_a_real_font_and_judges_it_by_the_given_name(tmp_p
 def test_an_upright_decision_keeps_a_cursive_word_so_it_cannot_clash_with_the_real_upright(tmp_path):
     from FontCore.core_variable_filename_parser import format_variable_filename, resolve_variable_slots
 
-    path = _saved(tmp_path, "Nara-VariableCursive.ttf")
+    path = _saved(tmp_path, "Tinker-VariableCursive.ttf")
     assert format_variable_filename(resolve_variable_slots(path, slope_decision="upright")).endswith("Cursive")
     assert format_variable_filename(resolve_variable_slots(path, slope_decision="italic")).endswith("Cursive")
 
@@ -257,10 +257,10 @@ def test_a_small_or_backslanted_stored_angle_does_not_hold_back_a_flat_italic_na
 
 def test_an_override_matches_the_real_filename_when_the_file_sits_under_a_temporary_name(tmp_path, monkeypatch):
     f = tmp_path / "slope_overrides.txt"
-    f.write_text("Littlebit*  upright\n")
+    f.write_text("Doodad*  upright\n")
     monkeypatch.setenv("FONTCORE_SLOPE_OVERRIDES", str(f))
-    e = FontEvidence(path="/fonts/_tmp_0001.ttf", key=family_key("/fonts/_tmp_0001.ttf", (), "LittlebitDotty-CustomVariableItalic.ttf"),
-                     filename="italic", names_italic=True, bits_italic=True, lean=6.5, name="LittlebitDotty-CustomVariableItalic.ttf")
+    e = FontEvidence(path="/fonts/_tmp_0001.ttf", key=family_key("/fonts/_tmp_0001.ttf", (), "DoodadDotty-CustomVariableItalic.ttf"),
+                     filename="italic", names_italic=True, bits_italic=True, lean=6.5, name="DoodadDotty-CustomVariableItalic.ttf")
     assert resolve_slopes([e])[0].slope == "upright"
 
 
