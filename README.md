@@ -1,6 +1,6 @@
 # FontCore
 
-**Version 0.23.1** · [Docs](https://andrewsipe.github.io/FontCore/)
+**Version 0.23.2** · [Docs](https://andrewsipe.github.io/FontCore/)
 
 FontCore is the shared engine behind a small set of font tools for collecting and cleaning up fonts. You don't install it yourself: each tool carries its own copy of the parts it needs. It's what makes the tools look alike in the terminal and agree on how a font should be named.
 
@@ -42,16 +42,16 @@ python tools/vendor_fontcore.py sync ../Ebrium   # copy, stamp, remove stale mod
 
 Workflow for a change: edit `src/FontCore/`, run the tests, bump `version` in `pyproject.toml` and `src/FontCore/__init__.py`, commit, tag `vX.Y.Z`, then `sync` the consumers whose modules changed (`check` shows which) and release them.
 
-### Consumers (as of 2026-12-17, FontCore 0.23.1)
+### Consumers (as of 2026-12-17, FontCore 0.23.2)
 
 | Tool | Version | FontCore it carries | Modules declared → vendored |
 |---|---|---|---|
-| [FontNameID](https://github.com/andrewsipe/FontNameID) (`fontnameid`) | 0.15.0 | 0.23.1 | 16 → 20 |
-| [FontFixer](https://github.com/andrewsipe/FontFixer) (`fontfixer`) | 2.2.0 | 0.23.1 | 8 → 8 |
-| [Filename_Tools](https://github.com/andrewsipe/Filename_Tools) (`filenametools`) | 0.8.4 | 0.23.1 | 4 → 8 |
-| [Ebrium](https://github.com/andrewsipe/Ebrium) (`ebrium`) | 4.3.0 | 0.23.1 | 6 → 6 |
-| [FontCatalyst](https://github.com/andrewsipe/FontCatalyst) (`fontcatalyst`) | 1.8.0 | 0.23.1 | 6 → 7 |
-| [FileRenamer](https://github.com/andrewsipe/FileRenamer) (`fontrenamer`) | 0.13.0 | 0.23.1 | 12 → 17 |
+| [FontNameID](https://github.com/andrewsipe/FontNameID) (`fontnameid`) | 0.15.0 | 0.23.2 | 16 → 20 |
+| [FontFixer](https://github.com/andrewsipe/FontFixer) (`fontfixer`) | 2.2.0 | 0.23.2 | 8 → 8 |
+| [Filename_Tools](https://github.com/andrewsipe/Filename_Tools) (`filenametools`) | 0.8.4 | 0.23.2 | 4 → 8 |
+| [Ebrium](https://github.com/andrewsipe/Ebrium) (`ebrium`) | 4.3.0 | 0.23.2 | 6 → 6 |
+| [FontCatalyst](https://github.com/andrewsipe/FontCatalyst) (`fontcatalyst`) | 1.8.0 | 0.23.2 | 6 → 7 |
+| [FileRenamer](https://github.com/andrewsipe/FileRenamer) (`fontrenamer`) | 0.13.1 | 0.23.2 | 12 → 17 |
 | [FontExtractor](https://github.com/andrewsipe/FontExtractor) (`fontextractor`) | 0.2.4 | 0.21.2 (behind) | 9 → 16 |
 
 Run `python tools/vendor_fontcore.py check` for the live answer; this table is a snapshot.
