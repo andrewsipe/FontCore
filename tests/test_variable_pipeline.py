@@ -142,6 +142,7 @@ def test_a_placeholder_filename_takes_the_family_from_the_font(tmp_path):
     assert variable_house_stem(save(_named("Gadget VF"), tmp_path, "File 8.ttf")) == "Gadget-VariableUpright"
     assert variable_house_stem(save(_named("Widget"), tmp_path, "File101-Variable.ttf")) == "Widget-VariableUpright"
     assert variable_house_stem(save(_named("Doodad Variable"), tmp_path, "2-VariableUpright.ttf")) == "Doodad-VariableUpright"
+    assert variable_house_stem(save(_named("Tinker J VF subset"), tmp_path, "File131.ttf")) == "TinkerJ-VariableUpright"
 
 
 def test_a_real_filename_family_still_wins_over_the_font(tmp_path):
