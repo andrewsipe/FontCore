@@ -471,7 +471,8 @@ words and the designer's slope word. Variable fonts have their own name engine (
 - **Fonts that get the same name are copies** (added 2026-12-17). The name already spells out the family, the free axes and the slope,
   so two variable fonts that share it are copies or subsets of one font (a foundry's basic-Latin web cut, say). fontrenamer ranks them
   like static duplicates: higher version first, then more glyphs, languages and features. The best one keeps the clean name, the rest
-  get `~001`. Static fonts keep the glyph-count check, because a shared PostScript name there can hide a different font.
+  get `~001`. Static fonts that share a PostScript name are ranked the same way when they match in weight and slant (glyph count
+  no longer splits them, refined 2026-12-17). A different weight or slant still means a different font, left alone.
 - Examples: `Probe-Variable`, `Probe-VariableUpright`, `Probe-VariableItalic`, `Probe-WidthVariable`, `Probe-WidthVariableItalic`,
   `ProbeLight-WidthVariable`, `ProbeLight-WidthVariableUpright`, `ProbeCondensed-VariableItalic`, `ProbeDisplay-Variable`,
   `Probe-OpticalSizeCustomVariable`, `ProbeCollection-Variable`, `ProbeAlt-Variable`.
