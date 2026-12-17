@@ -51,7 +51,7 @@ Workflow for a change: edit `src/FontCore/`, run the tests, bump `version` in `p
 | [Filename_Tools](https://github.com/andrewsipe/Filename_Tools) (`filenametools`) | 0.8.4 | 0.23.2 | 4 → 8 |
 | [Ebrium](https://github.com/andrewsipe/Ebrium) (`ebrium`) | 4.3.0 | 0.23.2 | 6 → 6 |
 | [FontCatalyst](https://github.com/andrewsipe/FontCatalyst) (`fontcatalyst`) | 1.8.0 | 0.23.2 | 6 → 7 |
-| [FileRenamer](https://github.com/andrewsipe/FileRenamer) (`fontrenamer`) | 0.13.1 | 0.23.2 | 12 → 17 |
+| [FileRenamer](https://github.com/andrewsipe/FileRenamer) (`fontrenamer`) | 0.14.0 | 0.23.2 | 12 → 17 |
 | [FontExtractor](https://github.com/andrewsipe/FontExtractor) (`fontextractor`) | 0.2.4 | 0.21.2 (behind) | 9 → 16 |
 
 Run `python tools/vendor_fontcore.py check` for the live answer; this table is a snapshot.
