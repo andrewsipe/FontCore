@@ -465,6 +465,13 @@ words and the designer's slope word. Variable fonts have their own name engine (
   states no weight gets no weight word and no placeholder (`Probe-CustomVariableUpright`): it reads as a free weight, which the tools report
   as a warning for an optional review list, never as a prompt per font.
 - **A font with no free axes** at all is static in effect and is named as a static font, with a flag.
+- **A placeholder filename** (added 2026-12-17) gives no family: a bare number or a generic word with a number (`File 8`, `File101`,
+  `2`, `Untitled 3`). The family then comes from the font: ID16, else ID1, without a trailing `VF` or `Variable`. A real family in the
+  filename still wins over the font's own name.
+- **Fonts that get the same name are copies** (added 2026-12-17). The name already spells out the family, the free axes and the slope,
+  so two variable fonts that share it are copies or subsets of one font (a foundry's basic-Latin web cut, say). fontrenamer ranks them
+  like static duplicates: higher version first, then more glyphs, languages and features. The best one keeps the clean name, the rest
+  get `~001`. Static fonts keep the glyph-count check, because a shared PostScript name there can hide a different font.
 - Examples: `Probe-Variable`, `Probe-VariableUpright`, `Probe-VariableItalic`, `Probe-WidthVariable`, `Probe-WidthVariableItalic`,
   `ProbeLight-WidthVariable`, `ProbeLight-WidthVariableUpright`, `ProbeCondensed-VariableItalic`, `ProbeDisplay-Variable`,
   `Probe-OpticalSizeCustomVariable`, `ProbeCollection-Variable`, `ProbeAlt-Variable`.

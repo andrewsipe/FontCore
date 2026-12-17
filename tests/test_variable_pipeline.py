@@ -130,3 +130,19 @@ def test_resolve_run_slope_decisions_pairs_real_fonts_and_never_raises(tmp_path)
     assert pairs == 1 and decided[it] == "italic" and decided[up2] == "upright"
     assert resolve_run_slope_decisions([str(tmp_path / "missing.ttf")]) == ({}, 0, 1)  # unreadable: flagged, no decision
     assert resolve_run_slope_decisions(["notes.txt"]) == ({}, 0, 0)  # not a font file: ignored
+
+
+def _named(family_name: str):
+    font = make()
+    font["name"].setName(family_name, 1, 3, 1, 0x409)
+    return font
+
+
+def test_a_placeholder_filename_takes_the_family_from_the_font(tmp_path):
+    assert variable_house_stem(save(_named("Gadget VF"), tmp_path, "File 8.ttf")) == "Gadget-VariableUpright"
+    assert variable_house_stem(save(_named("Widget"), tmp_path, "File101-Variable.ttf")) == "Widget-VariableUpright"
+    assert variable_house_stem(save(_named("Doodad Variable"), tmp_path, "2-VariableUpright.ttf")) == "Doodad-VariableUpright"
+
+
+def test_a_real_filename_family_still_wins_over_the_font(tmp_path):
+    assert variable_house_stem(save(_named("Gadget VF"), tmp_path, "Probe-Variable.ttf")) == "Probe-VariableUpright"
