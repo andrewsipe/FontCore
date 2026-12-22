@@ -42,7 +42,7 @@ python tools/vendor_fontcore.py sync ../Ebrium   # copy, stamp, remove stale mod
 
 Workflow for a change: edit `src/FontCore/`, run the tests, bump `version` in `pyproject.toml` and `src/FontCore/__init__.py`, commit, tag `vX.Y.Z`, then `sync` the consumers whose modules changed (`check` shows which) and release them.
 
-### Consumers (as of 2026-12-17, FontCore 0.23.2)
+### Consumers (as of 2026-12-22, FontCore 0.23.2)
 
 | Tool | Version | FontCore it carries | Modules declared → vendored |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Workflow for a change: edit `src/FontCore/`, run the tests, bump `version` in `p
 | [FontFixer](https://github.com/andrewsipe/FontFixer) (`fontfixer`) | 2.2.0 | 0.23.2 | 8 → 8 |
 | [Filename_Tools](https://github.com/andrewsipe/Filename_Tools) (`filenametools`) | 0.9.0 | 0.23.2 | 4 → 8 |
 | [Ebrium](https://github.com/andrewsipe/Ebrium) (`ebrium`) | 4.4.0 | 0.23.2 | 6 → 6 |
-| [FontCatalyst](https://github.com/andrewsipe/FontCatalyst) (`fontcatalyst`) | 1.8.0 | 0.23.2 | 6 → 7 |
+| [FontCatalyst](https://github.com/andrewsipe/FontCatalyst) (`fontcatalyst`) | 1.9.0 | 0.23.2 | 6 → 7 |
 | [FileRenamer](https://github.com/andrewsipe/FileRenamer) (`fontrenamer`) | 0.14.1 | 0.23.2 | 12 → 17 |
 | [FontExtractor](https://github.com/andrewsipe/FontExtractor) (`fontextractor`) | 0.2.4 | 0.21.2 (behind) | 9 → 16 |
 
