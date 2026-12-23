@@ -1,6 +1,6 @@
 # FontCore
 
-**Version 0.27.0** · [Docs](https://andrewsipe.github.io/FontCore/)
+**Version 0.28.0** · [Docs](https://andrewsipe.github.io/FontCore/)
 
 FontCore is the shared engine behind a small set of font tools for collecting and cleaning up fonts. You don't install it yourself: each tool carries its own copy of the parts it needs. It's what makes the tools look alike in the terminal and agree on how a font should be named.
 
@@ -42,12 +42,12 @@ python tools/vendor_fontcore.py sync ../Ebrium   # copy, stamp, remove stale mod
 
 Workflow for a change: edit `src/FontCore/`, run the tests, bump `version` in `pyproject.toml` and `src/FontCore/__init__.py`, commit, tag `vX.Y.Z`, then `sync` the consumers whose modules changed (`check` shows which) and release them.
 
-### Consumers (as of 2026-12-23, FontCore 0.27.0)
+### Consumers (as of 2026-12-23, FontCore 0.28.0)
 
 | Tool | Version | FontCore it carries | Modules declared → vendored |
 |---|---|---|---|
-| [FontNameID](https://github.com/andrewsipe/FontNameID) (`fontnameid`) | 0.16.0 | 0.27.0 | 16 → 20 |
-| [FontFixer](https://github.com/andrewsipe/FontFixer) (`fontfixer`) | 3.2.0 | 0.27.0 | 8 → 10 |
+| [FontNameID](https://github.com/andrewsipe/FontNameID) (`fontnameid`) | 0.17.0 | 0.28.0 | 16 → 20 |
+| [FontFixer](https://github.com/andrewsipe/FontFixer) (`fontfixer`) | 3.3.0 | 0.28.0 | 8 → 10 |
 | [Filename_Tools](https://github.com/andrewsipe/Filename_Tools) (`filenametools`) | 0.11.0 | 0.23.2 | 4 → 8 |
 | [Ebrium](https://github.com/andrewsipe/Ebrium) (`ebrium`) | 4.4.0 | 0.23.2 | 6 → 6 |
 | [FontCatalyst](https://github.com/andrewsipe/FontCatalyst) (`fontcatalyst`) | 2.0.0 | 0.23.2 | 6 → 7 |
