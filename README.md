@@ -46,12 +46,12 @@ Workflow for a change: edit `src/FontCore/`, run the tests, bump `version` in `p
 
 | Tool | Version | FontCore it carries | Modules declared → vendored |
 |---|---|---|---|
-| [FontNameID](https://github.com/andrewsipe/FontNameID) (`fontnameid`) | 0.15.1 | 0.24.0 | 16 → 20 |
-| [FontFixer](https://github.com/andrewsipe/FontFixer) (`fontfixer`) | 2.2.0 | 0.24.0 | 7 → 7 |
+| [FontNameID](https://github.com/andrewsipe/FontNameID) (`fontnameid`) | 0.15.2 | 0.24.0 | 16 → 20 |
+| [FontFixer](https://github.com/andrewsipe/FontFixer) (`fontfixer`) | 3.0.0 | 0.24.0 | 7 → 7 |
 | [Filename_Tools](https://github.com/andrewsipe/Filename_Tools) (`filenametools`) | 0.9.0 | 0.23.2 | 4 → 8 |
 | [Ebrium](https://github.com/andrewsipe/Ebrium) (`ebrium`) | 4.4.0 | 0.23.2 | 6 → 6 |
 | [FontCatalyst](https://github.com/andrewsipe/FontCatalyst) (`fontcatalyst`) | 2.0.0 | 0.23.2 | 6 → 7 |
-| [FileRenamer](https://github.com/andrewsipe/FileRenamer) (`fontrenamer`) | 0.14.1 | 0.24.0 | 12 → 17 |
+| [FileRenamer](https://github.com/andrewsipe/FileRenamer) (`fontrenamer`) | 0.14.2 | 0.24.0 | 12 → 17 |
 | [FontExtractor](https://github.com/andrewsipe/FontExtractor) (`fontextractor`) | 0.2.4 | 0.21.2 (behind) | 9 → 16 |
 
 Run `python tools/vendor_fontcore.py check` for the live answer; this table is a snapshot.
