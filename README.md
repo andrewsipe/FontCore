@@ -48,7 +48,7 @@ Workflow for a change: edit `src/FontCore/`, run the tests, bump `version` in `p
 |---|---|---|---|
 | [FontNameID](https://github.com/andrewsipe/FontNameID) (`fontnameid`) | 0.15.2 | 0.26.0 | 16 → 20 |
 | [FontFixer](https://github.com/andrewsipe/FontFixer) (`fontfixer`) | 3.1.0 | 0.26.0 | 8 → 8 |
-| [Filename_Tools](https://github.com/andrewsipe/Filename_Tools) (`filenametools`) | 0.10.0 | 0.23.2 | 4 → 8 |
+| [Filename_Tools](https://github.com/andrewsipe/Filename_Tools) (`filenametools`) | 0.11.0 | 0.23.2 | 4 → 8 |
 | [Ebrium](https://github.com/andrewsipe/Ebrium) (`ebrium`) | 4.4.0 | 0.23.2 | 6 → 6 |
 | [FontCatalyst](https://github.com/andrewsipe/FontCatalyst) (`fontcatalyst`) | 2.0.0 | 0.23.2 | 6 → 7 |
 | [FileRenamer](https://github.com/andrewsipe/FileRenamer) (`fontrenamer`) | 0.14.2 | 0.26.0 | 12 → 17 |
