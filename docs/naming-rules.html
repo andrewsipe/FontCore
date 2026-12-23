@@ -27,7 +27,7 @@
   </header>
 
   <main>
-    <p class="meta">House conventions · v0.22.2</p>
+    <p class="meta">House conventions · v0.27.0</p>
     <h1>Naming rules</h1>
     <p class="lede">
       The tools read the style from the filename and build the name records from it. These are the owner's conventions,
@@ -114,15 +114,17 @@
       A style that already has a weight is never touched.
     </p>
 
-    <h2>Style (ID 2): the name wins</h2>
+    <h2>Style (ID 2): Regular, Italic or Bold</h2>
     <ol class="steps">
-      <li><span class="term">Name</span>The word <code>Bold</code> makes Bold. A slope word (<code>Italic</code>, <code>Oblique</code>, <code>Slanted</code>, <code>Inclined</code>, <code>Rotalic</code>, <code>Cursive</code>…) makes Italic, even when the letters stand upright.</li>
-      <li><span class="term">Flags</span>Only when the style says nothing at all, the font's Italic and Bold flags decide.</li>
-      <li><span class="term">Angle</span>Only when the style says nothing, an italic angle of 2 degrees or more, forward or back, makes Italic.</li>
+      <li><span class="term">Bold</span>Only the word <code>Bold</code> in the style makes Bold. Semibold and Extrabold don't.</li>
+      <li><span class="term">Italic, with an upright</span>Each font is compared with the upright of its family. A font that clearly leans away from it is Italic, whatever its name. So is one named <code>Italic</code>, <code>Oblique</code>, <code>Cursive</code> or similar.</li>
+      <li><span class="term">Italic, without an upright</span>When the run has no upright, the font must be named Italic and lean 3 degrees or more.</li>
+      <li><span class="term">Regular</span>Everything else, with an italic angle of exactly 0.</li>
     </ol>
     <div class="callout">
-      <strong>A slanted font named <code>Regular</code> stays Regular.</strong> Italic is a linked alternative to a Regular.
-      A script with nothing to link to isn't an Italic, and the tool prints a note instead of guessing. The font's Italic and Bold flags follow ID 2.
+      <strong>Run whole families together.</strong> The comparison only sees the fonts in the run. A script with nothing to link to is Regular, even when it leans.
+      When ID 2 doesn't say Italic, the word stays in ID 1, so the font can't share its names with its upright.
+      FontFixer sets the font's flags and angle by the same rules.
     </div>
 
     <h2>Known splits are not fixed here</h2>
