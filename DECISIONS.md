@@ -389,8 +389,9 @@ Variable fonts keep their own slope rules (Area 5). When the comparison can't se
 
 ### Later
 
-- The rules were compared with Glyphs 4 on 2026-12-23. Two differences are still open. NameID 1 keeps Oblique and similar words, so an Oblique
-  isn't linked to its upright. FontFixer always sets embedding to installable, which Glyphs treats as the font maker's choice.
+- The rules were compared with Glyphs 4 on 2026-12-23. One difference is still open: nameID 1 keeps Oblique and similar words, so an
+  Oblique isn't linked to its upright. FontFixer always sets embedding to installable, which Glyphs treats as the font maker's choice. Its
+  README says so plainly.
 - NameIDs 18, 21 and 22 are out of scope. Some apps may still read them, but the tools don't write, update or remove them.
 
 ## Smaller naming rules (2026-11-21)
