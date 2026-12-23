@@ -38,7 +38,7 @@
     <table>
       <thead><tr><th>Record</th><th>Holds</th></tr></thead>
       <tbody>
-        <tr><td>Family (ID 1)</td><td>The family plus every style word except <code>Regular</code>, <code>Italic</code> and <code>Bold</code>.</td></tr>
+        <tr><td>Family (ID 1)</td><td>The family plus every style word except <code>Regular</code>, <code>Italic</code> and <code>Bold</code>. The linked italic of an upright gets the upright's name, so a word like <code>Slant</code> is left out too.</td></tr>
         <tr><td>Style (ID 2)</td><td>One of <code>Regular</code>, <code>Italic</code>, <code>Bold</code>, <code>Bold Italic</code>.</td></tr>
         <tr><td>Full name (ID 4)</td><td>Family and style, and it keeps <code>Regular</code>.</td></tr>
         <tr><td>Typographic style (ID 17)</td><td>The whole style. It always has a weight.</td></tr>
@@ -52,6 +52,7 @@
         <tr><td><code>Probe-Regular</code></td><td>Probe</td><td>Regular</td><td>Probe Regular</td><td>Regular</td></tr>
         <tr><td><code>Probe-Bold</code></td><td>Probe</td><td>Bold</td><td>Probe Bold</td><td>Bold</td></tr>
         <tr><td><code>Probe-RegularItalic</code></td><td>Probe</td><td>Italic</td><td>Probe Regular Italic</td><td>Regular Italic</td></tr>
+        <tr><td><code>Probe-LightSlant</code>, beside <code>Probe-Light</code></td><td>Probe Light</td><td>Italic</td><td>Probe Light Slant</td><td>Light Slant</td></tr>
         <tr><td><code>Probe-Semibold</code></td><td>Probe Semibold</td><td>Regular</td><td>Probe Semibold</td><td>Semibold</td></tr>
         <tr><td><code>Probe-Condensed</code></td><td>Probe Condensed</td><td>Regular</td><td>Probe Condensed Regular</td><td>Condensed Regular</td></tr>
       </tbody>
@@ -126,6 +127,14 @@
       When ID 2 doesn't say Italic, the word stays in ID 1, so the font can't share its names with its upright.
       FontFixer sets the font's flags and angle by the same rules.
     </div>
+
+    <h2>Several slants for one upright</h2>
+    <p>An upright can be linked to one italic. The others keep their full name in ID 1. The link goes to:</p>
+    <ol class="steps">
+      <li><span class="term">The only one</span>When the upright has one slanted font, it's that one, whatever its name.</li>
+      <li><span class="term">The plain name</span>Of several, the one named <code>Italic</code>. If there is none, the one named <code>Slant</code>, <code>Oblique</code> or similar, with no extra word such as Super or Reverse.</li>
+      <li><span class="term">The smallest forward lean</span>When the names don't settle it. A font that leans backward is never picked this way.</li>
+    </ol>
 
     <h2>Known splits are not fixed here</h2>
     <p>Splits such as <code>Mega Type</code> for MegaType or <code>3 D</code>, and accents, are handled by the NameID find-and-replace step (<code>fontnameid replace</code>), not by the rules above. Run it after every <code>-fp</code> pass, because <code>-fp</code> rebuilds the names from the filename.</p>

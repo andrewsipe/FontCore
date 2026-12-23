@@ -119,10 +119,10 @@ def test_resolve_run_slope_decisions_pairs_real_fonts_and_never_raises(tmp_path)
 
     it = save(make(style="Italic", italic_bits=True, stat_ital=(1, "Italic")), tmp_path, "Foo-VariableItalic.ttf")
     up2 = save(make(stat_ital=(0, "Roman")), tmp_path, "Foo-VariableUpright.ttf")
-    decided, pairs, left = resolve_run_slope_decisions([up2, it])
+    decided, pairs, left, _ = resolve_run_slope_decisions([up2, it])
     assert pairs == 1 and decided[it] == "italic" and decided[up2] == "upright"
-    assert resolve_run_slope_decisions([str(tmp_path / "missing.ttf")]) == ({}, 0, 1)  # unreadable: flagged, no decision
-    assert resolve_run_slope_decisions(["notes.txt"]) == ({}, 0, 0)  # not a font file: ignored
+    assert resolve_run_slope_decisions([str(tmp_path / "missing.ttf")]) == ({}, 0, 1, {})  # unreadable: flagged, no decision
+    assert resolve_run_slope_decisions(["notes.txt"]) == ({}, 0, 0, {})  # not a font file: ignored
 
 
 def _named(family_name: str):

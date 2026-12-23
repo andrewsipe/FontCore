@@ -2,7 +2,7 @@
 
 import pytest
 
-from FontCore.core_slope_resolver import _STATIC_WORD, _split_name, FontEvidence, family_key, filename_slope, gather_evidence, resolve_slopes, weight_order_notes, width_number, width_order_notes
+from FontCore.core_slope_resolver import _STATIC_WORD, _split_name, FontEvidence, family_key, filename_slope, gather_evidence, italic_links, resolve_slopes, weight_order_notes, width_number, width_order_notes
 
 
 def ev(name, lean, clean=True, folder="f", weight=(400, 5), names=None):
@@ -78,6 +78,26 @@ def test_a_standard_width_word_gives_its_number_to_a_font_that_still_says_normal
 ])
 def test_width_numbers_that_are_out_of_order_are_listed(fonts, noted):
     assert width_order_notes([ev(f"Probe-{k}", 0.0, weight=(400, w)) for k, w in fonts.items()]) == ([noted] if noted else [])
+
+
+@pytest.mark.parametrize("slants, linked", [
+    ({"LightItalic": -9, "LightOblique": -9}, "LightItalic"),
+    ({"LightReverseSlant": 9}, "LightReverseSlant"),  # the only one
+    ({"LightUltraSlant": -30, "LightSlant": -9, "LightReverseSlant": 9, "LightSuperSlant": -20, "LightSuperReverseSlant": 20}, "LightSlant"),
+    ({"Light45Slanted": -45, "Light15Slanted": -15, "LightNegative15Slanted": 15}, "Light15Slanted"),  # the least forward lean
+    ({"LightReverseSlant": 9, "LightSuperReverseSlant": 20}, None),  # none leans forward
+    ({"LightUprightItalic": -9}, None),
+    ({"MediumSlant": -9}, None),  # its own upright isn't there
+])
+def test_one_italic_of_each_upright_is_linked_to_it(slants, linked):
+    fonts = [ev("Probe-Light", 0.0), *(ev(f"Probe-{k}", v) for k, v in slants.items())]
+    links = italic_links(fonts, resolve_slopes(fonts, []))
+    assert links == ({f"/f/Probe-{linked}.otf": "/f/Probe-Light.otf"} if linked else {})
+
+
+def test_roman_and_regular_each_link_their_own_italic():
+    fonts = [ev(f"Probe-{k}", v) for k, v in {"Roman": 0.0, "Regular": 0.0, "RomanOblique": -9, "RegularOblique": -9}.items()]
+    assert italic_links(fonts, resolve_slopes(fonts, [])) == {f"/f/Probe-{k}Oblique.otf": f"/f/Probe-{k}.otf" for k in ("Roman", "Regular")}
 
 
 def test_another_weight_of_the_family_can_show_that_an_italic_leans():

@@ -133,7 +133,7 @@ add consistency where there is little. The docsite should say so.
 | Q4 | **Weight compounds are one word**: `SemiBold → Semibold`, `ExtraLight → Extralight`. **Width and other compounds are joined with no space and keep their capitals**: `Semi Condensed → SemiCondensed`. Example: `Ultra Condensed SemiBold → UltraCondensed Semibold`. |
 | Q5 | *(superseded, see Revised decisions)* **ID1/ID4 drop only `Regular` and `Roman`.** The family-relative "regular equivalent" (Plain, Normal, Book, Light, Medium, Text when there is no Regular) is a long-standing convention that is hard to maintain; to be reconsidered (see follow-ups). |
 | Q6 | **`Text` is context-sensitive**: an optical size when it appears with a weight word (or beside an `opsz` axis plus a weight axis); a weight name only when it is the only style word. The unused STAT "elidable" lists go away. |
-| Q7 | **The RIBBI model**: ID2 is only Regular, Italic, Bold or Bold Italic. Bold and Bold Italic are the stand-alone pair, used only for the family's bold weight. ID1 may be more explicit; ID4 is the full name. Every other weight is named in ID1, and ID2 says only whether it is the Regular or the Italic of that pair. Non-Italic slopes (Oblique, Cursive…) stay in ID1 as naming. |
+| Q7 | **The RIBBI model**: ID2 is only Regular, Italic, Bold or Bold Italic. Bold and Bold Italic are the stand-alone pair, used only for the family's bold weight. ID1 may be more explicit; ID4 is the full name. Every other weight is named in ID1, and ID2 says only whether it is the Regular or the Italic of that pair. Non-Italic slopes (Oblique, Cursive…) stay in ID1 as naming. *(Changed 2026-12-23: not when the font is the italic linked to its upright.)* |
 | Q8 | **ID17 keeps `Regular`**: a regular italic is `Regular Italic`, never plain `Italic`, so it can't be mistaken for another style (for example in a variable font). |
 | Q9 | **ID17 keeps `Regular` in the middle** ("Wide Regular Backslanted"), and adds it when there is no weight word ("Wide Regular Italic"). |
 | Q10 | **Order is `Family {Optical Size} - {Width} {Weight} {Slope}`.** The filename tools put names in that order; the name builders keep the order they are given. |
@@ -336,6 +336,15 @@ nameID 2 when there is no nameID 17). The flags and the weight number are never 
 - The Oblique flag is optional. A font named Oblique gets it together with the Italic flag.
 - **The short family name (nameID 1) drops Italic only when the short style name says it.** Otherwise a font named Italic but marked Regular
   would have the same name as its upright. Regular and Bold are always dropped.
+- **The italic of an upright gets the upright's short family name, whatever its slope word.** So `Probe-LightSlant` is "Probe Light" and
+  "Italic". An upright has one Italic place, and the owner set who gets it (2026-12-23):
+  1. The only slanted font of that upright.
+  2. Of several, the one named Italic, else the one with a plain word (Slant, Slanted, Oblique, not SuperSlant or Backslant).
+  3. Otherwise the one that leans forward the least. The lean is measured. A forward lean is a negative angle in the font, so the word
+     Negative in a filename isn't used. With no forward lean, none gets it.
+
+  The others keep their words in nameID 1. So does an italic whose upright isn't in the run. The upright must have the same style words, numbers
+  included, so 46 Light Oblique isn't linked to 45 Light. On FontVault this links 2,412 fonts in 281 families that would keep their word.
 - **Two fonts never share a place in a group.** When they would, FontNameID lists both.
 - The full names (nameID 4, 16 and 17) and the filename keep the designer's words. Italic is never added to them.
 
@@ -389,15 +398,16 @@ Variable fonts keep their own slope rules (Area 5). When the comparison can't se
 
 ### Later
 
-- The rules were compared with Glyphs 4 on 2026-12-23. One difference is still open: nameID 1 keeps Oblique and similar words, so an
-  Oblique isn't linked to its upright. FontFixer always sets embedding to installable, which Glyphs treats as the font maker's choice. Its
+- The rules were compared with Glyphs 4 on 2026-12-23. An Oblique is now linked to its upright, as Glyphs
+  recommends. FontFixer always sets embedding to installable, which Glyphs treats as the font maker's choice. Its
   README says so plainly.
 - NameIDs 18, 21 and 22 are out of scope. Some apps may still read them, but the tools don't write, update or remove them.
 
 ## Smaller naming rules (2026-11-21)
 
 - **Reverse Italic:** `Black Reverse Italic` gives ID1 `Probe Black Reverse`. Reverse is a slope name in its own right and the
-  designer may intend it without Italic, so ID1 drops only the exact word `Italic`. ID4 and ID17 keep `Reverse Italic` whole. (Settled.)
+  designer may intend it without Italic, so ID1 drops only the exact word `Italic`. ID4 and ID17 keep `Reverse Italic` whole. (Settled. Since
+  2026-12-23 ID1 is `Probe Black` when it's the italic linked to Black.)
 - **SemiMono:** modifier + Mono joins like the width compounds, in the family and the style (`Semi Mono` -> `SemiMono`).
 - Known splits such as `Mega Type` (for MegaType) and `3 D` are caught by the NameID find-and-replace script, not by the naming rules.
 
