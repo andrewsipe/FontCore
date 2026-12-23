@@ -56,7 +56,7 @@
         <tr><td><code>core_variable_font_detection</code></td><td>Finds variable fonts, their axes and instances.</td></tr>
         <tr><td><code>core_variable_traits</code></td><td>Reads which axes of a variable font are free, and whether its slope is free, upright or italic.</td></tr>
         <tr><td><code>core_slant_measure</code></td><td>Measures how far the letters lean, from the outlines, and compares it with the declared italic angle.</td></tr>
-        <tr><td><code>core_slope_resolver</code></td><td>Compares the fonts of a run and decides whether each is Upright or Italic. A static font is compared with the upright of its family by its lean. Variable fonts are paired by name and axes (STAT, outlines, then filename, names and flags).</td></tr>
+        <tr><td><code>core_slope_resolver</code></td><td>Compares the fonts of a run and decides whether each is Upright or Italic. A static font is compared with the upright of its family by its lean. Variable fonts are paired by name and axes (STAT, outlines, then filename, names and flags). An italic without a partner is compared with the most upright font of its family.</td></tr>
       </tbody>
     </table>
 

@@ -2,7 +2,7 @@
 
 import pytest
 
-from FontCore.core_slope_resolver import _STATIC_WORD, _split_name, FontEvidence, family_key, resolve_slopes
+from FontCore.core_slope_resolver import _STATIC_WORD, _split_name, FontEvidence, family_key, filename_slope, gather_evidence, resolve_slopes
 
 
 def ev(name, lean, clean=True, folder="f", weight=(400, 5), names=None):
@@ -40,7 +40,7 @@ def test_a_script_and_a_family_with_one_shared_lean_are_regular():
 
 def test_an_italic_with_no_upright_to_compare_is_regular():
     d = decide(ev("Probe-LightItalic", -12), ev("Probe-BoldItalic", -12))
-    assert all(x.slope == "upright" and "no upright to compare" in x.reasons[0] for x in d.values())
+    assert all(x.slope == "upright" and "no upright of its family" in x.reasons[-1] for x in d.values())
 
 
 def test_another_weight_of_the_family_can_show_that_an_italic_leans():
@@ -95,3 +95,62 @@ def test_a_variable_pair_is_found_across_folders():
 
     d = {x.path: x for x in resolve_slopes([var("Probe-Variable", "a", 0.0), var("Probe-VariableItalic", "b", 9.0)], [])}
     assert d["/b/Probe-VariableItalic.ttf"].role == "pair" and d["/b/Probe-VariableItalic.ttf"].slope == "italic"
+
+
+def var(name, lean=None, **kw):
+    """A variable font."""
+    path = f"/v/{name}.ttf"
+    return FontEvidence(path=path, key=family_key(path, tuple(kw.pop("axes", ()))), lean=lean, filename=filename_slope(path),
+                        names=((name.partition("-")[0].lower(), ()),), **kw)
+
+
+@pytest.mark.parametrize("upright", [
+    ev("Probe-Bold", -1.05, weight=(700, 5)),  # another weight, not quite upright
+    ev("Probe-Bold", 0.4, clean=False, weight=(700, 5)),  # no straight stems
+    var("Probe-VariableUpright", 0.0),
+    var("Probe-Variable", free_slope=True),
+])
+def test_any_upright_of_the_family_shows_that_an_italic_leans(upright):
+    d = decide(ev("Probe-LightItalic", -9, weight=(300, 5)), upright)
+    assert d["Probe-LightItalic"].slope == "italic" and d["Probe-LightItalic"].role == "pair"
+
+
+@pytest.mark.parametrize("upright", [
+    ev("Probe-Bold", 0.0),
+    var("Probe-VariableUpright", 0.0, axes=(("wght", 100, 700),)),  # other axis ranges, so not a pair by name
+])
+def test_a_variable_italic_finds_an_upright_too(upright):
+    d = decide(var("Probe-VariableItalic", 9.0, axes=(("wght", 100, 900),)), upright)
+    assert d["Probe-VariableItalic"].slope == "italic" and d["Probe-VariableItalic"].partner == upright.path
+
+
+@pytest.mark.parametrize("mate, why", [
+    (ev("Probe-Bold", -9.5, weight=(700, 5)), "name may be wrong"),
+    (ev("Probe-Bold", -4, weight=(700, 5)), "leans too"),
+    (ev("Gadget-Bold", 0.0, weight=(700, 5)), "no upright of its family"),
+    (ev("Probe-BoldItalic", 0.0, weight=(700, 5)), "no upright of its family"),
+])
+def test_a_lone_italic_says_why_it_is_regular(mate, why):
+    d = decide(ev("Probe-LightItalic", -10, weight=(300, 5)), mate)["Probe-LightItalic"]
+    assert (d.slope, d.role) == ("upright", "lone") and why in d.reasons[-1]
+
+
+def test_an_upright_italic_beside_other_weights_stays_regular():
+    d = decide(ev("Probe-LightItalic", 0.0, weight=(300, 5)), ev("Probe-Bold", 0.0, weight=(700, 5)))["Probe-LightItalic"]
+    assert d.slope == "upright" and "hardly lean" in d.reasons[-1]
+
+
+def test_a_variable_italic_that_leans_like_its_family_keeps_its_slope_for_the_file_name():
+    d = decide(var("Probe-VariableItalic", 28.0), ev("Probe-Bold", -28.0))["Probe-VariableItalic"]
+    assert (d.slope, d.role) == ("italic", "lone") and "name may be wrong" in d.reasons[-1]  # FileRenamer must not drop the word
+
+
+def test_a_file_name_gives_the_family_of_a_variable_font(tmp_path):
+    from fontTools.fontBuilder import FontBuilder
+
+    fb = FontBuilder(1000, isTTF=True)
+    fb.setupGlyphOrder([".notdef"])
+    fb.setupNameTable({"familyName": "Probe Sans Variable", "styleName": "Italic"})
+    fb.setupFvar([("wght", 100, 400, 900, "Weight")], [])
+    fb.save(tmp_path / "ProbeSans-WidthVariableItalic.ttf")
+    assert {f for f, _ in gather_evidence(str(tmp_path / "ProbeSans-WidthVariableItalic.ttf")).names} == {"probesans"}

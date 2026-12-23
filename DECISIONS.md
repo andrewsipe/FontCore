@@ -376,6 +376,11 @@ steeper), and most were scripts or slanted-by-design families.
   the words left over in the name, never by a list of slope words and never by folder. Slanted cuts have names no list knows: Turbo, Back,
   Left, Forward and many more, and typos.
 - **No upright to compare it with means Regular**, even when the name says Italic. Regular is the safe assumption, and the font is listed.
+- **An Italic without its own upright is compared with the most upright font of its family**, whatever its weight, static or variable.
+  It's Italic when that font leans less than 3 degrees and the Italic leans at least 2.5 degrees more. Straight stems aren't needed here,
+  since the name and the lean already agree. When the whole family leans, it stays Regular and is listed: the gap is often only normal
+  variation between weights.
+- **Families are matched by exact name, never by a similar one.** A similar name pairs families that have nothing to do with each other.
 - **An Italic with upright letters stays Italic beside its upright.** Upright italics exist.
 - **The most upright font of a leaning family is its Regular**, angle 0.
 - **An upright font named Italic beside a leaning partner is probably a swapped name.** Both are left alone and listed.
