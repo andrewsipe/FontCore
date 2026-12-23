@@ -370,14 +370,19 @@ steeper), and most were scripts or slanted-by-design families.
 - **SemiMono:** modifier + Mono joins like the width compounds, in the family and the style (`Semi Mono` -> `SemiMono`).
 - Known splits such as `Mega Type` (for MegaType) and `3 D` are caught by the NameID find-and-replace script, not by the naming rules.
 
-### The lean never makes or unmakes an Italic (2026-12-22)
+### Regular unless the family shows an Italic (2026-12-22)
 
-- **A slope word in the style name makes Italic, whatever the angle.** Upright italics exist, where Italic or Cursive describes the style
-  of the letters and not a lean. This replaces the rule above that Oblique, Cursive and the rest need an angle of 2 degrees.
-- **No slope word means Regular, whatever the angle.** Most scripts lean and are Regular.
-- `Reverse` alone is not a slope word for ID2: it can also mean white on black.
-- FontFixer uses the same rule and no longer compares uprights with italics. On 5,329 variable fonts from the vault the comparison
-  gave the same answer as the font's own tables, except for one upright italic, which it got wrong.
+- **An Italic is the alternative to an upright of its family.** FontFixer compares the measured leans in a family. The upright is found by
+  the words left over in the name, never by a list of slope words and never by folder. Slanted cuts have names no list knows: Turbo, Back,
+  Left, Forward and many more, and typos.
+- **No upright to compare it with means Regular**, even when the name says Italic. Regular is the safe assumption, and the font is listed.
+- **An Italic with upright letters stays Italic beside its upright.** Upright italics exist.
+- **The most upright font of a leaning family is its Regular**, angle 0.
+- **An upright font named Italic beside a leaning partner is probably a swapped name.** Both are left alone and listed.
+- FontNameID's ID2 still goes by the slope word in the name, whatever the angle, since it names one font at a time. FontFixer runs later and
+  brings ID2 in line with the comparison.
+- A name-only rule was tried in FontFixer 3.0.0 and rejected the same day. The test that supported it was wrong: it compared fonts inside
+  one folder, in a library where every font has a folder of its own.
 
 ## Weight overrides (2026-11-21)
 
