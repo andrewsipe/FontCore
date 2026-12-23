@@ -277,7 +277,7 @@ that names change.
 
 ## Policy: Regular, Italic and Bold (2026-12-23)
 
-**Status: draft for review. The tools don't follow all of it yet.** "What changes in the tools" lists what is left to build.
+**Status: in use.** FontFixer and FontNameID both follow it, through `core_slope_resolver` and `short_style_name`.
 
 This is the one place that says when a font is Regular, Italic, Bold or Bold Italic. It replaces "Q7 revisited", "Name wins over the
 angle", "Regular unless the family shows an Italic" and "Oblique flags", which are in this file's Git history.
@@ -312,13 +312,15 @@ An Italic is the slanted alternative to an upright of its family. A script that 
 2. **When there is no upright in the run, the name and the lean must agree.** A font named Italic that leans 3 degrees or more is Italic.
    Any other is Regular. A font named Italic that doesn't lean is listed.
 
-"Named Italic" means any slope word in the style: Italic, Oblique, Slanted, Cursive and so on. The lean is always measured from the
-outlines. The stored flags and angle are never evidence, because the tools write them.
+"Named Italic" means any slope word in the style: Italic, Oblique, Slanted, Cursive and so on. The style is read from the
+filename and from nameID 17, or from nameID 2 when there is no nameID 17. The lean is always measured from the outlines. A static font's
+stored flags and angle are never evidence, because the tools write them.
 
 ### Bold
 
 **Bold is the font whose style has the word Bold**, on its own. Semibold, Extrabold and Black are Regular in groups of their own. A Bold
-whose family has no Regular is still Bold. The old short style name, the flags and the weight number are never evidence.
+whose family has no Regular is still Bold. The filename's style decides. When it names no weight, the font's own style name does (nameID 17, or
+nameID 2 when there is no nameID 17). The flags and the weight number are never evidence.
 
 ### Every field says the same thing
 
@@ -332,16 +334,16 @@ whose family has no Regular is still Bold. The old short style name, the flags a
 - macOS reads any angle other than 0 as Italic, even 0.1 degrees (tested on macOS 27.3.1).
 - The Bold flags are on for Bold and Bold Italic only.
 - The Oblique flag is optional. A font named Oblique gets it together with the Italic flag.
-- **The short family name (nameID 1) drops Regular, Italic or Bold only when the short style name says it.** Otherwise an italic marked
-  Regular would have the same name as its upright.
-- **Two fonts never share a place in a group.** When they would, both are listed.
+- **The short family name (nameID 1) drops Italic only when the short style name says it.** Otherwise a font named Italic but marked Regular
+  would have the same name as its upright. Regular and Bold are always dropped.
+- **Two fonts never share a place in a group.** When they would, FontNameID lists both.
 - The full names (nameID 4, 16 and 17) and the filename keep the designer's words. Italic is never added to them.
 
 ### Weight number
 
 The weight number (`usWeightClass`) is what current software uses to order weights and to find the Bold. A heavier weight name should have a
-higher number than a lighter one in its family. The tools list the families where it doesn't. They don't correct it, because some
-in-between numbers are deliberate.
+higher number than a lighter one in its family. FontFixer lists the families where it doesn't, and doesn't correct them, because some
+in-between numbers are deliberate. Black and Extrablack may share 900, the usual top.
 
 ### Why these rules
 
@@ -360,21 +362,21 @@ Considered and not chosen:
 - **Leave a font alone when it can't be compared.** The result would depend on what an earlier tool wrote.
 - **Save the decision in each font, or keep an index of the library.** Both can go out of date.
 
-### What changes in the tools
+### Where it is built
 
-1. **FontCore:** one function takes the fonts of a run and gives each its place, its lean and the reason. The slope resolver already does the
-   comparison. Rule 2 and Bold are new.
-2. **FontFixer:** uses it for Bold too, sets the angle of every Regular to 0, and lists weight numbers that are out of order.
-3. **FontNameID:** nameID 1 and 2 come from the same function, not from its own name, flag and angle checks.
-4. **FileRenamer:** no change. It already uses the comparison for variable fonts.
-5. **Classifonter:** uses the same function in place of its own slope words.
-6. **`FontNameID/bench/pipeline.py`:** fails when a second pass of any tool changes what another tool wrote.
+- **FontCore:** `resolve_slopes` compares the fonts of a run. `is_bold` reads the word Bold. `short_style_name` puts them together.
+- **FontFixer:** sets the flags, the angle and nameID 2, and lists doubtful fonts and weight numbers.
+- **FontNameID:** writes nameID 1 and 2.
+- **FileRenamer:** uses the comparison for variable fonts, as before.
+- **Classifonter:** doesn't need it. It only asks whether a font read as a Script is a named italic of a text family. It leaves Cursive out on
+  purpose, since a family's own Cursive can be a real script.
+- **`FontNameID/bench/pipeline.py`:** runs the tools twice on copies, and fails when one changes what another wrote.
 
-Variable fonts keep their own slope rules (Area 5). An italic angle of 0 for an upright one applies there too.
+Variable fonts keep their own slope rules (Area 5). When the comparison can't settle one, its tables decide, in both tools. An italic angle of 0 for an upright one applies there too.
 
 ### Later
 
-- Compare all of FontCore's naming and metadata rules with Glyphs 4, once this is built. One known difference: nameID 1 keeps Oblique, so an
+- Compare all of FontCore's naming and metadata rules with Glyphs 4. One known difference: nameID 1 keeps Oblique, so an
   Oblique isn't linked to its upright.
 
 ## Smaller naming rules (2026-11-21)

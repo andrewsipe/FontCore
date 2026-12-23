@@ -8,9 +8,9 @@ from types import SimpleNamespace
 from fontTools.ttLib import TTFont
 
 from FontCore.core_nameid_replacer_base import (
+    short_style_name,
     unknown_weight_note,
     variable_house_stem,
-    variable_id2_subfamily,
 )
 from tests.test_variable_traits import make
 
@@ -40,30 +40,23 @@ def test_a_variable_font_gets_no_static_weight_word_note(tmp_path):
 def test_id2_follows_the_tables_not_the_filename_for_an_italic_variable_font(tmp_path):
     font = make(style="Italic", italic_bits=True, stat_ital=(1, "Italic"))
     path = save(font, tmp_path, "Probe-Variable.ttf")  # the filename says nothing about italic
-    assert variable_id2_subfamily(TTFont(path), path, "Regular") == "Italic"
+    assert short_style_name(TTFont(path), path) == "Italic"
 
 
 def test_id2_is_regular_for_an_upright_variable_font_even_if_the_filename_says_italic(tmp_path):
     # the tables outvote the one filename cue: STAT and the bits say upright
     path = save(make(stat_ital=(0, "Roman")), tmp_path, "Probe-VariableItalic.ttf")
-    assert variable_id2_subfamily(TTFont(path), path, "Italic") == "Regular"
+    assert short_style_name(TTFont(path), path) == "Regular"
 
 
-def test_id2_keeps_bold_from_the_detected_subfamily(tmp_path):
-    font = make(style="Italic", italic_bits=True)
-    path = save(font, tmp_path, "Probe-VariableBoldItalic.ttf")
-    assert variable_id2_subfamily(TTFont(path), path, "Bold Italic") == "Bold Italic"
-    assert variable_id2_subfamily(TTFont(path), path, "Bold") == "Bold Italic"
+def test_id2_is_bold_when_the_filename_says_bold(tmp_path):
+    path = save(make(style="Italic", italic_bits=True), tmp_path, "Probe-VariableBoldItalic.ttf")
+    assert short_style_name(TTFont(path), path) == "Bold Italic"
 
 
 def test_a_free_slope_axis_is_a_regular_id2(tmp_path):
     path = save(make(axes=(("wght", 100, 400, 900), ("slnt", -12, 0, 0))), tmp_path, "Probe-Variable.ttf")
-    assert variable_id2_subfamily(TTFont(path), path, "Regular") == "Regular"
-
-
-def test_a_static_font_keeps_the_detected_subfamily(tmp_path):
-    path = save(make(axes=()), tmp_path, "Probe-Italic.ttf")
-    assert variable_id2_subfamily(TTFont(path), path, "Italic") == "Italic"
+    assert short_style_name(TTFont(path), path) == "Regular"
 
 
 def test_the_fvar_table_decides_whether_a_font_is_variable_even_without_stat(tmp_path):
@@ -90,9 +83,9 @@ def test_an_upright_decision_makes_id2_regular_and_the_stem_upright_whatever_the
 
     path = save(make(style="Italic", italic_bits=True, id17="Italic"), tmp_path, "Probe-VariableUpright.ttf")
     try:
-        assert variable_id2_subfamily(TTFont(path), path, "Italic") in ("Italic", "Regular")  # before: whatever the tables say
+        assert short_style_name(TTFont(path), path) in ("Italic", "Regular")  # before: whatever the tables say
         set_slope_decisions({path: "upright"})
-        assert variable_id2_subfamily(TTFont(path), path, "Italic") == "Regular"
+        assert short_style_name(TTFont(path), path) == "Regular"
         assert variable_house_stem(path) == "Probe-VariableUpright"
     finally:
         set_slope_decisions({})
@@ -104,7 +97,7 @@ def test_an_italic_decision_makes_id2_italic_for_a_font_whose_tables_say_nothing
     path = save(make(), tmp_path, "Probe-VariableItalic.ttf")
     try:
         set_slope_decisions({path: "italic"})
-        assert variable_id2_subfamily(TTFont(path), path, "Regular") == "Italic"
+        assert short_style_name(TTFont(path), path) == "Italic"
         assert "Italic" in variable_house_stem(path)
     finally:
         set_slope_decisions({})
@@ -116,7 +109,7 @@ def test_a_free_slope_axis_ignores_a_decision(tmp_path):
     path = save(make(axes=(("wght", 100, 400, 900), ("slnt", -12, 0, 0))), tmp_path, "Probe-Variable.ttf")
     try:
         set_slope_decisions({path: "italic"})
-        assert variable_id2_subfamily(TTFont(path), path, "Regular") == "Regular"
+        assert short_style_name(TTFont(path), path) == "Regular"
     finally:
         set_slope_decisions({})
 

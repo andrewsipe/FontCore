@@ -1,8 +1,8 @@
-"""Static fonts: Regular unless the comparison with an upright of the family shows an italic."""
+"""Static fonts: the comparison with an upright of the family decides, or the name and the lean together when there is none."""
 
 import pytest
 
-from FontCore.core_slope_resolver import _STATIC_WORD, _split_name, FontEvidence, family_key, filename_slope, gather_evidence, resolve_slopes
+from FontCore.core_slope_resolver import _STATIC_WORD, _split_name, FontEvidence, family_key, filename_slope, gather_evidence, resolve_slopes, weight_order_notes
 
 
 def ev(name, lean, clean=True, folder="f", weight=(400, 5), names=None):
@@ -38,9 +38,23 @@ def test_a_script_and_a_family_with_one_shared_lean_are_regular():
     assert all(x.slope == "upright" and x.role == "lone" and not x.review for x in d.values())
 
 
-def test_an_italic_with_no_upright_to_compare_is_regular():
-    d = decide(ev("Probe-LightItalic", -12), ev("Probe-BoldItalic", -12))
-    assert all(x.slope == "upright" and "no upright of its family" in x.reasons[-1] for x in d.values())
+def test_with_no_upright_in_the_run_the_name_and_the_lean_must_agree():
+    d = decide(ev("Probe-LightItalic", -12), ev("Probe-BoldItalic", 12), ev("Gadget-Italic", 0.0), ev("Widget-Italic", None))
+    assert [d[k].slope for k in ("Probe-LightItalic", "Probe-BoldItalic", "Gadget-Italic", "Widget-Italic")] == ["italic", "italic", "upright", "upright"]
+    assert "hardly lean" in d["Gadget-Italic"].reasons[-1] and "can't be measured" in d["Widget-Italic"].reasons[-1]
+
+
+@pytest.mark.parametrize("fonts, noted", [
+    ({"Regular": 400, "Medium": 500, "Bold": 700}, None),
+    ({"Regular": 400, "Medium": 400}, "Probe-Medium.otf has weight number 400, and the lighter Probe-Regular.otf has 400"),
+    ({"SemiBold": 600, "Bold": 400}, "Probe-Bold.otf has weight number 400, and the lighter Probe-SemiBold.otf has 600"),
+    ({"Thin": 250, "Extralight": 200}, None),  # families disagree about which is lighter
+    ({"Regular": 400, "CondensedBold": 300}, None),  # another width
+    ({"Black": 900, "Extrablack": 900}, None),  # 900 is the usual top
+    ({"Heavy": 100, "Book": 900}, None),  # no clear place in the order
+])
+def test_weight_numbers_that_are_out_of_order_are_listed(fonts, noted):
+    assert weight_order_notes([ev(f"Probe-{k}", 0.0, weight=(w, 5)) for k, w in fonts.items()]) == ([noted] if noted else [])
 
 
 def test_another_weight_of_the_family_can_show_that_an_italic_leans():
@@ -127,8 +141,6 @@ def test_a_variable_italic_finds_an_upright_too(upright):
 @pytest.mark.parametrize("mate, why", [
     (ev("Probe-Bold", -9.5, weight=(700, 5)), "name may be wrong"),
     (ev("Probe-Bold", -4, weight=(700, 5)), "leans too"),
-    (ev("Gadget-Bold", 0.0, weight=(700, 5)), "no upright of its family"),
-    (ev("Probe-BoldItalic", 0.0, weight=(700, 5)), "no upright of its family"),
 ])
 def test_a_lone_italic_says_why_it_is_regular(mate, why):
     d = decide(ev("Probe-LightItalic", -10, weight=(300, 5)), mate)["Probe-LightItalic"]
