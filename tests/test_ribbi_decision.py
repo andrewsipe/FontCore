@@ -55,6 +55,11 @@ def test_usweightclass_is_not_used():
         ("Backslanted", 10.0, "Italic"),
         ("Cursive", -9.0, "Italic"),
         ("Bold Oblique", -10.0, "Bold Italic"),
+        ("Oblique", 0.0, "Italic"),  # the name decides: upright italics exist
+        ("Cursive", 0.0, "Italic"),
+        ("Bold Rotalic", 0.0, "Bold Italic"),
+        ("Inclined", -6.0, "Italic"),
+        ("Reverse", 0.0, "Regular"),  # can mean white on black
         ("Regular", -2.0, "Regular"),  # name wins: a slanted upright-named design stays Regular
         ("Regular", 2.0, "Regular"),
         ("Bold", 9.0, "Bold"),

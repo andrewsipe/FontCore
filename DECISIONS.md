@@ -370,6 +370,15 @@ steeper), and most were scripts or slanted-by-design families.
 - **SemiMono:** modifier + Mono joins like the width compounds, in the family and the style (`Semi Mono` -> `SemiMono`).
 - Known splits such as `Mega Type` (for MegaType) and `3 D` are caught by the NameID find-and-replace script, not by the naming rules.
 
+### The lean never makes or unmakes an Italic (2026-12-22)
+
+- **A slope word in the style name makes Italic, whatever the angle.** Upright italics exist, where Italic or Cursive describes the style
+  of the letters and not a lean. This replaces the rule above that Oblique, Cursive and the rest need an angle of 2 degrees.
+- **No slope word means Regular, whatever the angle.** Most scripts lean and are Regular.
+- `Reverse` alone is not a slope word for ID2: it can also mean white on black.
+- FontFixer uses the same rule and no longer compares uprights with italics. On 5,329 variable fonts from the vault the comparison
+  gave the same answer as the font's own tables, except for one upright italic, which it got wrong.
+
 ## Weight overrides (2026-11-21)
 
 When a filename style has no known weight word, the tool does not guess; it prints a note. `--weight-word WORD` answers the
