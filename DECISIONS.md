@@ -345,6 +345,19 @@ The weight number (`usWeightClass`) is what current software uses to order weigh
 higher number than a lighter one in its family. FontFixer lists the families where it doesn't, and doesn't correct them, because some
 in-between numbers are deliberate. Black and Extrablack may share 900, the usual top.
 
+### Width number
+
+The width number (`usWidthClass`) orders the widths of a family. Adobe menus sort by it before the weight number. (2026-12-23)
+
+- **A standard width word sets it, when the font still says 5 (normal).** The words are OpenType's own: Condensed and Expanded, alone or with
+  Semi, Extra or Ultra. Extended counts as Expanded. The word comes from the filename's style, so `Probe-CondensedBold` gets 3.
+- **Any other number stays.** Someone chose it.
+- **Other words are listed, not fixed.** Families disagree about Narrow, Compressed, Wide and XXCondensed. FontFixer lists a family where such a
+  style isn't narrower or wider than the normal width.
+- Variable fonts are left alone. The words in their filenames name axes.
+
+Measured on 76,756 static FontVault fonts: 1,474 get a number, and 70 families are listed.
+
 ### Why these rules
 
 Measured on 76,756 static FontVault fonts in complete families (2026-12-23):
@@ -365,7 +378,7 @@ Considered and not chosen:
 ### Where it is built
 
 - **FontCore:** `resolve_slopes` compares the fonts of a run. `is_bold` reads the word Bold. `short_style_name` puts them together.
-- **FontFixer:** sets the flags, the angle and nameID 2, and lists doubtful fonts and weight numbers.
+- **FontFixer:** sets the flags, the angle, nameID 2 and the width number, and lists doubtful fonts, weight numbers and width numbers.
 - **FontNameID:** writes nameID 1 and 2.
 - **FileRenamer:** uses the comparison for variable fonts, as before.
 - **Classifonter:** doesn't need it. It only asks whether a font read as a Script is a named italic of a text family. It leaves Cursive out on
@@ -376,8 +389,9 @@ Variable fonts keep their own slope rules (Area 5). When the comparison can't se
 
 ### Later
 
-- Compare all of FontCore's naming and metadata rules with Glyphs 4. One known difference: nameID 1 keeps Oblique, so an
-  Oblique isn't linked to its upright.
+- The rules were compared with Glyphs 4 on 2026-12-23. Two differences are still open. NameID 1 keeps Oblique and similar words, so an Oblique
+  isn't linked to its upright. FontFixer always sets embedding to installable, which Glyphs treats as the font maker's choice.
+- NameIDs 18, 21 and 22 are out of scope. Some apps may still read them, but the tools don't write, update or remove them.
 
 ## Smaller naming rules (2026-11-21)
 
@@ -526,6 +540,8 @@ words and the designer's slope word. Variable fonts have their own name engine (
 - ID17: the filename's words after the hyphen, spaced and without `Variable`, with the slope written out: `Upright`, the designer's word, or
   `Upright Italic` when the slope is free (bare `Variable` is "Upright Italic"; `WidthVariable` is "Width Upright Italic"). `Regular` never appears
   outside ID2.
+- ID25: ID6 without its hyphen and any underscore (`ProbeVariableItalic`), written with ID6. Apps build instance names from it. Without it they
+  use ID16, which the upright and italic files share.
 - ID4: ID16 plus ID17. ID2 follows the existing ID2 rule (it is tied to `fsSelection` and `macStyle`, which this work does not change).
 
 | File | ID1 / ID2 | ID16 | ID17 | ID4 |
