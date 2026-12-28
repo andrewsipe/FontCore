@@ -535,6 +535,9 @@ words and the designer's slope word. Variable fonts have their own name engine (
 - **A placeholder filename** (added 2026-12-17) gives no family: a bare number or a generic word with a number (`File 8`, `File101`,
   `2`, `Untitled 3`). The family then comes from the font: ID16, else ID1, without the words `VF`, `Var`, `Variable` and `subset`. A real family in the
   filename still wins over the font's own name.
+- **`Variable` inside the family part** (added 2026-12-28) moves behind the hyphen, and the static style after it is dropped:
+  `ProbeVariable-Medium` becomes `Probe-Variable`. A slope word beside the marker moves with it (`ProbeObliqueVariable-ThinOblique` becomes
+  `Probe-VariableOblique`). A locked weight stays, in the family (`ProbeVariable-Black` with no weight axis is `ProbeBlack-Variable`).
 - **Fonts that get the same name are copies** (added 2026-12-17). The name already spells out the family, the free axes and the slope,
   so two variable fonts that share it are copies or subsets of one font (a foundry's basic-Latin web cut, say). fontrenamer ranks them
   like static duplicates: higher version first, then more glyphs, languages and features. The best one keeps the clean name, the rest

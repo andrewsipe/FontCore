@@ -193,6 +193,33 @@ def test_a_variable_font_with_no_marker_in_its_filename_is_still_variable(tmp_pa
     assert stem(resolve(font, tmp_path, "Probe-Regular.ttf")) == "Probe-WidthVariableUpright"
 
 
+@pytest.mark.parametrize("name,expected", [
+    ("ProbeVariable-Medium.ttf", "Probe-WidthVariableUpright"),
+    ("ProbeSerifVariable-ProbeSerif.ttf", "ProbeSerif-WidthVariableUpright"),
+    ("ProbeUprightVariable-Thin.ttf", "Probe-WidthVariableUpright"),
+    ("ProbeVariableRoman-Thin.ttf", "Probe-WidthVariableUpright"),
+    ("ProbeVariableThin-ThinCaption.ttf", "Probe-WidthVariableUpright"),
+    ("ProbeVariableSerif-Thin.ttf", "ProbeSerif-WidthVariableUpright"),
+    ("VariableProbe-Thin.ttf", "Probe-WidthVariableUpright"),
+    ("ProbeVariable.ttf", "Probe-WidthVariableUpright"),
+    ("Probe_Variable-Thin~001.ttf", "Probe-WidthVariableUpright"),
+    ("InvariableSans-Thin.ttf", "InvariableSans-WidthVariableUpright"),
+])
+def test_variable_in_the_family_part_moves_behind_the_hyphen(tmp_path, name, expected):
+    font = make(axes=(("wght", 100, 400, 900), ("wdth", 75, 100, 125)))
+    assert stem(resolve(font, tmp_path, name)) == expected
+
+
+def test_a_slope_word_beside_the_marker_moves_too(tmp_path):
+    font = make(style="Italic", italic_bits=True)
+    assert stem(resolve(font, tmp_path, "ProbeObliqueVariable-ThinOblique.ttf")) == "Probe-VariableOblique"
+
+
+def test_a_locked_weight_after_the_marker_stays_in_the_family(tmp_path):
+    font = make(axes=(("slnt", -15, 0, 15),))
+    assert stem(resolve(font, tmp_path, "ProbeVariable-Black.ttf")) == "ProbeBlack-Variable"
+
+
 def test_a_static_font_named_variable_is_not_treated_as_variable(tmp_path):
     assert resolve(make(axes=()), tmp_path, "Probe-Variable.ttf") is None
 
