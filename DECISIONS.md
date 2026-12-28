@@ -538,6 +538,9 @@ words and the designer's slope word. Variable fonts have their own name engine (
 - **`Variable` inside the family part** (added 2026-12-28) moves behind the hyphen, and the static style after it is dropped:
   `ProbeVariable-Medium` becomes `Probe-Variable`. A slope word beside the marker moves with it (`ProbeObliqueVariable-ThinOblique` becomes
   `Probe-VariableOblique`). A locked weight stays, in the family (`ProbeVariable-Black` with no weight axis is `ProbeBlack-Variable`).
+  `VF` at the end of the family, or before a slope word, is the same marker and goes too (`ProbeVF-Variable` becomes `Probe-Variable`). So does a
+  marker written twice (`ProbeVariable-WidthVariable`). `VF` at the start (`VFProbe`) is part of the name. A static style with its own hyphen is dropped
+  (`Probe-Medium-Variable`). A number glued to the marker (`Probe-100Variable`) isn't read, because it may be all that tells two fonts apart.
 - **Fonts that get the same name are copies** (added 2026-12-17). The name already spells out the family, the free axes and the slope,
   so two variable fonts that share it are copies or subsets of one font (a foundry's basic-Latin web cut, say). fontrenamer ranks them
   like static duplicates: higher version first, then more glyphs, languages and features. The best one keeps the clean name, the rest

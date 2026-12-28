@@ -204,10 +204,23 @@ def test_a_variable_font_with_no_marker_in_its_filename_is_still_variable(tmp_pa
     ("ProbeVariable.ttf", "Probe-WidthVariableUpright"),
     ("Probe_Variable-Thin~001.ttf", "Probe-WidthVariableUpright"),
     ("InvariableSans-Thin.ttf", "InvariableSans-WidthVariableUpright"),
+    ("ProbeVF-Thin.ttf", "Probe-WidthVariableUpright"),
+    ("ProbeVF-WidthVariableUpright.ttf", "Probe-WidthVariableUpright"),
+    ("Probe2ABCVF-WidthVariable.ttf", "Probe2ABC-WidthVariableUpright"),
+    ("ProbeVFUpright-WidthVariableUpright.ttf", "Probe-WidthVariableUpright"),
+    ("ProbeVariable-WidthVariableUpright.ttf", "Probe-WidthVariableUpright"),
+    ("ProbeVariableFont-WidthVariable.ttf", "Probe-WidthVariableUpright"),
+    ("Probe-Variable-VF.ttf", "Probe-WidthVariableUpright"),
+    ("ProbeVF-Medium-Variable.ttf", "Probe-WidthVariableUpright"),
+    ("VFProbe-Thin.ttf", "VFProbe-WidthVariableUpright"),
 ])
 def test_variable_in_the_family_part_moves_behind_the_hyphen(tmp_path, name, expected):
     font = make(axes=(("wght", 100, 400, 900), ("wdth", 75, 100, 125)))
     assert stem(resolve(font, tmp_path, name)) == expected
+
+
+def test_a_number_glued_to_the_marker_is_not_dropped(tmp_path):
+    assert resolve(make(), tmp_path, "Probe-100VariableItalic.ttf") is None  # its siblings are 200, 300...: no shared name
 
 
 def test_a_slope_word_beside_the_marker_moves_too(tmp_path):
