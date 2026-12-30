@@ -648,12 +648,6 @@ def sanitize_cff_name_string(name: str) -> str:
     return "".join(out)
 
 
-def _sanitize_for_cff_field(field_name: str, value: str) -> str:
-    if field_name == "FontName":
-        return sanitize_postscript(value)
-    return sanitize_cff_name_string(value)
-
-
 def build_id3(version: str, vendor: str, filename: str) -> str:
     """Compose ID3 content: version;vendor;filename (already sanitized upstream)."""
     return f"{version};{vendor};{filename}"
@@ -975,7 +969,7 @@ def _update_cff_topdict_field(top, field_name: str, value: str) -> bool:
     if not value:
         return False
 
-    safe_value = _sanitize_for_cff_field(field_name, value)
+    safe_value = sanitize_cff_name_string(value)
     if not safe_value:
         return False
 
@@ -1002,9 +996,12 @@ def _sync_cff_table(
         cff_table = font["CFF "]
         cff = getattr(cff_table, "cff", None)
         if cff and hasattr(cff, "topDictIndex"):
+            # The font name is in an index of its own; a FontName set on a TopDict isn't saved.
+            safe_name = sanitize_postscript(ps_name or "")
+            if safe_name and cff.fontNames[0] != safe_name:
+                cff.fontNames[0] = safe_name
+                changed = True
             for top in cff.topDictIndex:  # type: ignore[attr-defined]
-                if ps_name:
-                    changed |= _update_cff_topdict_field(top, "FontName", ps_name)
                 if full_name:
                     changed |= _update_cff_topdict_field(top, "FullName", full_name)
                 if family_name:
@@ -1015,27 +1012,8 @@ def _sync_cff_table(
     return changed
 
 
-def _sync_cff2_table(font: Any, ps_name: str | None) -> bool:
-    """Sync CFF2 table names (FontName only)."""
-    if not has_cff2_table(font):
-        return False
-
-    changed = False
-    try:
-        cff2_table = font["CFF2"]
-        cff2 = getattr(cff2_table, "cff", None)
-        if cff2 and hasattr(cff2, "topDictIndex"):
-            for top in cff2.topDictIndex:  # type: ignore[attr-defined]
-                if ps_name:
-                    changed |= _update_cff_topdict_field(top, "FontName", ps_name)
-    except Exception:
-        pass
-
-    return changed
-
-
 def sync_cff_names_binary(font: Any) -> bool:
-    """Sync CFF/CFF2 TopDict names from name table (ID 4, 6, 16/1)."""
+    """Sync the names in the CFF table from the name table (ID 4, 6, 16/1). A CFF2 table has none."""
     try:
         ps_name = get_name_string_win_english(font, 6)
         full_name = get_name_string_win_english(font, 4)
@@ -1043,10 +1021,6 @@ def sync_cff_names_binary(font: Any) -> bool:
         family1 = get_name_string_win_english(font, 1)
         family_name = family16 or family1
 
-        changed = False
-        changed |= _sync_cff_table(font, ps_name, full_name, family_name)
-        changed |= _sync_cff2_table(font, ps_name)
-
-        return changed
+        return _sync_cff_table(font, ps_name, full_name, family_name)
     except Exception:
         return False

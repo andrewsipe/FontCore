@@ -1,6 +1,6 @@
 # FontCore
 
-**Version 0.28.0** · [Docs](https://andrewsipe.github.io/FontCore/)
+**Version 0.28.1** · [Docs](https://andrewsipe.github.io/FontCore/)
 
 FontCore is the shared engine behind a small set of font tools for collecting and cleaning up fonts. You don't install it yourself: each tool carries its own copy of the parts it needs. It's what makes the tools look alike in the terminal and agree on how a font should be named.
 
@@ -42,7 +42,7 @@ python tools/vendor_fontcore.py sync ../Ebrium   # copy, stamp, remove stale mod
 
 Workflow for a change: edit `src/FontCore/`, run the tests, bump `version` in `pyproject.toml` and `src/FontCore/__init__.py`, commit, tag `vX.Y.Z`, then `sync` the consumers whose modules changed (`check` shows which) and release them.
 
-### Consumers (as of 2026-12-23, FontCore 0.28.0)
+### Consumers (as of 2026-12-29, FontCore 0.28.1)
 
 | Tool | Version | FontCore it carries | Modules declared → vendored |
 |---|---|---|---|
