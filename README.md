@@ -46,7 +46,7 @@ Workflow for a change: edit `src/FontCore/`, run the tests, bump `version` in `p
 
 | Tool | Version | FontCore it carries | Modules declared → vendored |
 |---|---|---|---|
-| [FontNameID](https://github.com/andrewsipe/FontNameID) (`fontnameid`) | 0.18.0 | 0.28.0 | 16 → 20 |
+| [FontNameID](https://github.com/andrewsipe/FontNameID) (`fontnameid`) | 0.19.0 | 0.28.1 | 16 → 20 |
 | [FontFixer](https://github.com/andrewsipe/FontFixer) (`fontfixer`) | 3.3.0 | 0.28.0 | 8 → 10 |
 | [Filename_Tools](https://github.com/andrewsipe/Filename_Tools) (`filenametools`) | 0.11.3 | 0.28.0 | 4 → 8 |
 | [Ebrium](https://github.com/andrewsipe/Ebrium) (`ebrium`) | 4.4.0 | 0.23.2 | 6 → 6 |
