@@ -350,23 +350,37 @@ nameID 2 when there is no nameID 17). The flags and the weight number are never 
 
 ### Weight number
 
-The weight number (`usWeightClass`) is what current software uses to order weights and to find the Bold. A heavier weight name should have a
-higher number than a lighter one in its family. FontFixer lists the families where it doesn't, and doesn't correct them, because some
-in-between numbers are deliberate. Black and Extrablack may share 900, the usual top.
+The weight number (`usWeightClass`) is what current software uses to order weights and to find the Bold. FontFixer sets it by measuring, in
+`core_class_numbers`. (2027-01-02, replaces "listed, not corrected")
+
+- **Only two names have a number: Regular is 400 and Bold is 700.** No list gives the others one. Designers disagree about them.
+- **The letters place every other weight.** The stem thickness of a style is compared with the Regular and the Bold of the same family, width
+  and other style words. An italic takes the number of its upright.
+- **The hundreds come first.** 1 is for a weight thinner than Thin, and 1000 for one heavier than Black. A 50 is for a weight that truly falls
+  between two others, such as a Book. A 25 is the last resort.
+- **A good number stays.** A hundred that is already in order moves only when it has to.
+- **When the names and the letters disagree, a person decides.** Nothing in that set changes. The note gives the reason, both numbers and the
+  numbers the letters suggest.
+- **Without a Regular and a Bold, nothing changes.** A Bold that isn't 700 and a number outside 1 to 1000 are noted.
+- **Optical sizes are measured apart**, because their names differ. A Text and a Display don't share a ladder.
 
 ### Width number
 
-The width number (`usWidthClass`) orders the widths of a family. Adobe menus sort by it before the weight number. (2026-12-23)
+The width number (`usWidthClass`) orders the widths of a family. Adobe menus sort by it before the weight number. It stands for a percentage of
+the normal width: 50, 62.5, 75, 87.5, 100, 112.5, 125, 150 and 200 for 1 to 9. (2027-01-02, replaces the rules of 2026-12-23)
 
-- **A standard width word sets it, when the font still says 5 (normal).** The words are OpenType's own: Condensed and Expanded, alone or with
-  Semi, Extra or Ultra. Extended counts as Expanded. The word comes from the filename's style, so `Probe-CondensedBold` gets 3.
-- **Any other number from 1 to 9 stays.** Someone chose it.
-- **A number outside 1 to 9 counts as normal.** It isn't a width, so nobody chose it. (2027-01-02)
-- **Other words are listed, not fixed.** Families disagree about Narrow, Compressed, Wide and XXCondensed. FontFixer lists a family where such a
-  style isn't narrower or wider than the normal width.
-- Variable fonts are left alone. The words in their filenames name axes.
+- **The normal width is 5, and the letters give the others.** The average letter width is compared with the normal width at the same weight.
+  Every weight of one width gets the same number. Two widths that are drawn nearly alike can share one.
+- **A good number stays**, as for weights. Only 5 doesn't count as good for a style with a width word.
+- **When the name and the letters disagree, a person decides**, as for weights.
+- **Without the normal width in the run, a standard width word decides**, when the font still says 5. The words are OpenType's own: Condensed and
+  Expanded, alone or with Semi, Extra or Ultra. Extended counts as Expanded. Any other number from 1 to 9 stays, and one outside that counts as 5.
 
-Measured on 76,756 static FontVault fonts: 1,474 get a number, and 70 families are listed.
+**Variable fonts** aren't measured. OpenType ties both numbers to the defaults of the axes, so they come from there. An axis that counts in
+another unit, such as stem thickness, is left alone. One shows itself when its range has no 400, or no 100 for width.
+
+Checked on 227,562 static FontVault fonts, read-only: 19,365 get a new weight number and 9,485 a new width number. 1,156 and 67 notes ask for a
+person. A second run changes nothing.
 
 ### Why these rules
 
@@ -388,7 +402,7 @@ Considered and not chosen:
 ### Where it is built
 
 - **FontCore:** `resolve_slopes` compares the fonts of a run. `is_bold` reads the word Bold. `short_style_name` puts them together.
-- **FontFixer:** sets the flags, the angle, nameID 2 and the width number, and lists doubtful fonts, weight numbers and width numbers.
+- **FontFixer:** sets the flags, the angle, nameID 2, the weight number and the width number, and lists doubtful fonts and numbers.
 - **FontNameID:** writes nameID 1 and 2.
 - **FileRenamer:** uses the comparison for variable fonts, as before.
 - **Classifonter:** doesn't need it. It only asks whether a font read as a Script is a named italic of a text family. It leaves Cursive out on

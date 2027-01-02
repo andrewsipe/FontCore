@@ -260,6 +260,46 @@ def stem_centre_lean(font: Any) -> Optional[float]:
     return round(leans[len(leans) // 2], 2) + 0.0
 
 
+def stem_thickness(font: Any) -> Optional[float]:
+    """How thick the stems are, across the first stem of H and I clear of serifs and the crossbar, as a share of the letter's height."""
+    try:
+        cmap = font.getBestCmap() or {}
+        glyph_set = font.getGlyphSet()
+    except Exception:
+        return None
+    found = []
+    for ch in "HI":
+        pen = DecomposingRecordingPen(glyph_set)
+        try:
+            glyph_set[cmap[ord(ch)]].draw(pen)
+        except Exception:
+            continue
+        polys = _flatten(pen.value)
+        ys = [pt[1] for poly in polys for pt in poly]
+        if not ys or max(ys) <= min(ys):
+            continue
+        low, height = min(ys), max(ys) - min(ys)
+        for row in CENTRE_ROWS[::3]:
+            spans = _ink_spans(polys, low + row * height)
+            if spans:
+                found.append((spans[0][1] - spans[0][0]) / height)
+    return sorted(found)[len(found) // 2] if found else None
+
+
+def letter_width(font: Any) -> Optional[float]:
+    """The average width of a to z, or of A to Z in a font without them, as a share of the em."""
+    try:
+        cmap = font.getBestCmap() or {}
+        advances, upm = font["hmtx"], font["head"].unitsPerEm
+        for first in "aA":
+            widths = [advances[cmap[c]][0] for c in range(ord(first), ord(first) + 26) if c in cmap]
+            if len(widths) == 26 and sum(widths):
+                return sum(widths) / 26 / upm
+    except Exception:
+        pass
+    return None
+
+
 def confirmed_slant(font: Any) -> Optional[float]:
     """The stem-edge lean when a second, independent measure agrees with it, else None.
 

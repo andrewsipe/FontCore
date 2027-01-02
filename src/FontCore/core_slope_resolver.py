@@ -77,7 +77,9 @@ class FontEvidence:
     signed: Optional[float] = None  # the lean with its direction, negative to the right
     clean: bool = False  # the stems agree on the lean; otherwise it comes from whole letter shapes
     named: bool = False  # the style name has a slope word
-    weight: tuple = ()  # usWeightClass, and the usWidthClass it should have
+    weight: tuple = ()  # usWeightClass, the usWidthClass its filename gives it, and the usWidthClass it has
+    thickness: Optional[float] = None  # of the stems, as a share of the letter's height
+    letters: Optional[float] = None  # their average width, as a share of the em
     # (family, style words) from the filename, then from the name records; a variable font has no style words here
     names: tuple = ()
 
@@ -144,7 +146,7 @@ def _split_name(family: str, style: str) -> tuple:
 
 
 def _static_evidence(font: Any, stem: str) -> dict:
-    from FontCore.core_slant_measure import STAIR_GAP, UPRIGHT_LIMIT, measure_slant, shape_slant
+    from FontCore.core_slant_measure import STAIR_GAP, UPRIGHT_LIMIT, letter_width, measure_slant, shape_slant, stem_thickness
     from FontCore.core_variable_traits import name_text
 
     def get(name_id: int) -> str:
@@ -168,7 +170,8 @@ def _static_evidence(font: Any, stem: str) -> dict:
     return {"static": True, "signed": None if lean is None else round(lean, 2), "clean": clean,
             "named": bool(_STATIC_WORD.search(style) or _STATIC_WORD.search(own)),
             "names": (_split_name(head, style), _split_name(family, own)),
-            "weight": (os2.usWeightClass, width_number(stem, os2.usWidthClass)) if os2 else ()}
+            "weight": (os2.usWeightClass, width_number(stem, os2.usWidthClass), os2.usWidthClass) if os2 else (),
+            "thickness": stem_thickness(font), "letters": letter_width(font)}
 
 
 def gather_evidence(path: str, name: Optional[str] = None) -> FontEvidence:
