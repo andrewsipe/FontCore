@@ -207,9 +207,10 @@ def _widths(group: dict, measured: dict, typed: dict, now: dict) -> tuple[dict, 
             found[width] = None if suggests else number
             if suggests:
                 first = next(e for e in fonts if e.path in suggests)
-                why = f"letters {percent:.0f}% as wide as the normal width, but its name says it's {'wider' if _width_rank(width) > 0 else 'narrower'}"
-                notes.append(NumberNote(f"{_name(first)} has {why}. It has width number {now[first.path]}. By its letters it'd be {number}",
-                                        f"It has {why}", suggests))
+                name = "wider" if _width_rank(width) > 0 else "narrower"
+                notes.append(NumberNote(f"{_name(first)} has letters {percent:.0f}% as wide as the normal width, but its name says it's {name}. "
+                                        f"It has width number {now[first.path]}. By its letters it'd be {number}",
+                                        f"Letters are {percent:.0f}% as wide as the normal width, but the name says {name}", suggests))
             continue
         has = {e.weight[2] for e in fonts} - {5}
         order.append((width_step(percent), has.pop() if len(has) == 1 else None, None, own, width))
