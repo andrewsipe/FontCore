@@ -6,21 +6,22 @@ from FontCore.core_class_numbers import axis_numbers, class_numbers, width_step
 from FontCore.core_slope_resolver import FontEvidence, _split_name, width_number
 
 
-def numbers(**fonts):
-    """style: (weight number, width number, stem thickness, letter width). Returns ({style: (weight, width)}, notes)."""
+def numbers(typed=None, **fonts):
+    """style: (weight number, width number, stem thickness, letter width). Returns ({style: (weight, width)}, notes by kind, as (line, suggestions))."""
     some = [FontEvidence(f"Probe-{s}", "", static=True, name=f"Probe-{s}.ttf", named="Italic" in s, weight=(weight, width_number(f"Probe-{s}", width), width),
                          thickness=thick, letters=wide, names=(_split_name("Probe", s),)) for s, (weight, width, thick, wide) in fonts.items()]
-    got, notes = class_numbers(some)
-    return {path.partition("-")[2]: n for path, n in got.items()}, notes
+    got, notes = class_numbers(some, {f"Probe-{s}": own for s, own in (typed or {}).items()})
+    return {path.partition("-")[2]: n for path, n in got.items()}, {
+        kind: [(note.line, {path.partition("-")[2]: n for path, n in note.suggests.items()}) for note in found] for kind, found in notes.items()}
 
 
-def weights(**fonts):
-    got, notes = numbers(**{s: (weight, 5, thick, 0.5) for s, (weight, thick) in fonts.items()})
+def weights(typed=None, **fonts):
+    got, notes = numbers({s: (n, None) for s, n in (typed or {}).items()}, **{s: (weight, 5, thick, 0.5) for s, (weight, thick) in fonts.items()})
     return {s: n[0] for s, n in got.items()}, notes["weight"]
 
 
-def widths(**fonts):
-    got, notes = numbers(**{s: (400, width, 0.1, wide) for s, (width, wide) in fonts.items()})
+def widths(typed=None, **fonts):
+    got, notes = numbers({s: (None, n) for s, n in (typed or {}).items()}, **{s: (400, width, 0.1, wide) for s, (width, wide) in fonts.items()})
     return {s: n[1] for s, n in got.items()}, notes["width"]
 
 
@@ -42,16 +43,43 @@ def test_weights_follow_the_letters(fonts, expected):
     assert (list(got.values()), notes) == (expected, [])
 
 
-@pytest.mark.parametrize("fonts, note", [
-    ({"Regular": (400, 0.10), "Light": (300, 0.13), "Bold": (700, 0.19)},
-     "Probe-Regular.ttf has thinner letters than Probe-Light.ttf, but its name says it's heavier. They have weight numbers 400 and 300. "
-     "By their letters they'd be 400 and 500"),
-    ({"Light": (400, 0.07), "Bold": (600, 0.19)}, "Probe-Bold.ttf has weight number 600. Bold is usually 700"),  # no Regular to measure from
-    ({"Bold": (600, 0.19), "BoldItalic": (600, 0.19)}, "Probe-Bold.ttf and 1 more have weight number 600. Bold is usually 700"),
-    ({"Light": (0, 0.07)}, "Probe-Light.ttf has weight number 0. Weights go from 1 to 1000, and measuring one needs a Regular and a Bold beside it"),
+LIGHT = {"Regular": (400, 0.10), "Light": (300, 0.13), "Medium": (400, 0.14), "Bold": (700, 0.19)}
+
+
+@pytest.mark.parametrize("fonts, note, suggests", [
+    (LIGHT, "Probe-Regular.ttf has thinner letters than Probe-Light.ttf, but its name says it's heavier. They have weight numbers 400 and 300. "
+            "By their letters they'd be 400 and 500", {"Light": 500, "Medium": 600}),
+    # no Regular to measure from
+    ({"Light": (400, 0.07), "Bold": (600, 0.19)}, "Probe-Bold.ttf has weight number 600. Bold is usually 700", {"Bold": 700}),
+    ({"Bold": (600, 0.19), "BoldItalic": (600, 0.19)}, "Probe-Bold.ttf and 1 more have weight number 600. Bold is usually 700", {"Bold": 700, "BoldItalic": 700}),
+    ({"Light": (0, 0.07)}, "Probe-Light.ttf has weight number 0. Weights go from 1 to 1000, and measuring one needs a Regular and a Bold beside it", {"Light": None}),
+    ({"Regular": (400, None), "Medium": (400, None)}, "Probe-Medium.ttf has weight number 400, and the lighter Probe-Regular.ttf has 400", {"Medium": None}),
 ])
-def test_a_weight_that_cannot_be_settled_is_kept_and_noted(fonts, note):
-    assert weights(**fonts) == ({s: n for s, (n, _) in fonts.items()}, [note])
+def test_a_weight_that_cannot_be_settled_is_kept_and_noted(fonts, note, suggests):
+    assert weights(**fonts) == ({s: n for s, (n, _) in fonts.items()}, [(note, suggests)])
+
+
+@pytest.mark.parametrize("fonts", [
+    {"Thin": (250, None), "Extralight": (200, None)},  # families disagree about which is lighter
+    {"Regular": (400, None), "CondensedLight": (500, None)},  # another width
+    {"Black": (900, None), "Extrablack": (900, None)},  # 900 is the usual top
+    {"Heavy": (100, None), "Book": (900, None)},  # no clear place in the order
+    # the name is wrong, but the number is right
+    {"Regular": (400, 0.10), "Light": (500, 0.13), "Bold": (700, 0.19)},
+])
+def test_a_weight_that_needs_no_one_is_not_noted(fonts):
+    assert weights(**fonts) == ({s: n for s, (n, _) in fonts.items()}, [])
+
+
+@pytest.mark.parametrize("fonts, typed, expected", [
+    (LIGHT, {"Light": 500}, [400, 500, 600, 700]),  # settled as suggested, so the Medium can move
+    (LIGHT, {"Light": 300}, [400, 300, 500, 700]),  # kept, whatever the letters say
+    ({"Regular": (400, None), "Medium": (400, None)}, {"Medium": 500}, [400, 500]),
+    ({"Light": (400, 0.07), "Bold": (600, 0.19)}, {"Bold": 600}, [400, 600]),
+])
+def test_a_typed_weight_is_settled_and_the_others_go_around_it(fonts, typed, expected):
+    got, notes = weights(typed, **fonts)
+    assert (list(got.values()), notes) == (expected, [])
 
 
 @pytest.mark.parametrize("fonts, expected", [
@@ -67,9 +95,23 @@ def test_widths_follow_the_letters(fonts, expected):
 
 
 def test_a_width_its_letters_contradict_is_kept_and_noted():
-    assert widths(Regular=(5, 0.5), Condensed=(5, 0.5)) == ({"Regular": 5, "Condensed": 5}, [
-        "Probe-Condensed.ttf has letters 100% as wide as the normal width, but its name says it's narrower. It has width number 5. "
-        "By its letters it'd be 5"])
+    fonts = {"Regular": (5, 0.5), "Condensed": (3, 0.5)}
+    assert widths(**fonts) == ({"Regular": 5, "Condensed": 3}, [(
+        "Probe-Condensed.ttf has letters 100% as wide as the normal width, but its name says it's narrower. It has width number 3. "
+        "By its letters it'd be 5", {"Condensed": 5})])
+    assert widths({"Condensed": 3}, **fonts) == ({"Regular": 5, "Condensed": 3}, [])
+    assert widths(Regular=(5, 0.5), Condensed=(5, 0.5)) == ({"Regular": 5, "Condensed": 5}, [])  # the number is right already
+
+
+@pytest.mark.parametrize("fonts, noted", [
+    ({"Narrow": 5, "Regular": 5}, "Probe-Regular.ttf has width number 5, and the narrower Probe-Narrow.ttf has 5"),
+    ({"WideBold": 3, "Bold": 5}, "Probe-WideBold.ttf has width number 3, and the narrower Probe-Bold.ttf has 5"),
+    ({"Compressed": 3, "Condensed": 3}, None),  # families disagree about which is narrower
+    ({"Narrow": 5, "Bold": 5}, None),  # another weight
+])
+def test_widths_that_can_not_be_measured_are_noted_by_their_names(fonts, noted):
+    _, notes = widths(**{s: (n, None) for s, n in fonts.items()})
+    assert [line for line, _ in notes] == ([noted] if noted else [])
 
 
 def test_width_steps_are_opentypes_percentages():

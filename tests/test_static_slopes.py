@@ -2,7 +2,7 @@
 
 import pytest
 
-from FontCore.core_slope_resolver import _STATIC_WORD, _split_name, FontEvidence, family_key, filename_slope, gather_evidence, italic_links, resolve_slopes, weight_order_notes, width_number, width_order_notes
+from FontCore.core_slope_resolver import _STATIC_WORD, _split_name, FontEvidence, family_key, filename_slope, gather_evidence, italic_links, resolve_slopes, width_number
 
 
 def ev(name, lean, clean=True, folder="f", weight=(400, 5), names=None):
@@ -44,19 +44,6 @@ def test_with_no_upright_in_the_run_the_name_and_the_lean_must_agree():
     assert "hardly lean" in d["Gadget-Italic"].reasons[-1] and "can't be measured" in d["Widget-Italic"].reasons[-1]
 
 
-@pytest.mark.parametrize("fonts, noted", [
-    ({"Regular": 400, "Medium": 500, "Bold": 700}, None),
-    ({"Regular": 400, "Medium": 400}, "Probe-Medium.otf has weight number 400, and the lighter Probe-Regular.otf has 400"),
-    ({"SemiBold": 600, "Bold": 400}, "Probe-Bold.otf has weight number 400, and the lighter Probe-SemiBold.otf has 600"),
-    ({"Thin": 250, "Extralight": 200}, None),  # families disagree about which is lighter
-    ({"Regular": 400, "CondensedBold": 300}, None),  # another width
-    ({"Black": 900, "Extrablack": 900}, None),  # 900 is the usual top
-    ({"Heavy": 100, "Book": 900}, None),  # no clear place in the order
-])
-def test_weight_numbers_that_are_out_of_order_are_listed(fonts, noted):
-    assert weight_order_notes([ev(f"Probe-{k}", 0.0, weight=(w, 5)) for k, w in fonts.items()]) == ([noted] if noted else [])
-
-
 @pytest.mark.parametrize("name, stored, number", [
     ("Probe-Condensed", 5, 3), ("Probe-CondensedBold", 5, 3), ("Probe-SemiCondensedBold", 5, 4), ("Probe-Semicondensed~001", 5, 4),
     ("Probe-UltraCondensedLight", 5, 1), ("Probe-ExtendedItalic", 5, 7), ("Probe-ExtraExpanded", 5, 8),
@@ -69,17 +56,6 @@ def test_weight_numbers_that_are_out_of_order_are_listed(fonts, noted):
 ])
 def test_a_standard_width_word_gives_its_number_to_a_font_that_still_says_normal(name, stored, number):
     assert width_number(f"/f/{name}.otf", stored) == number
-
-
-@pytest.mark.parametrize("fonts, noted", [
-    ({"Condensed": 3, "Regular": 5, "Extended": 7}, None),
-    ({"Narrow": 5, "Regular": 5}, "Probe-Regular.otf has width number 5, and the narrower Probe-Narrow.otf has 5"),
-    ({"WideBold": 3, "Bold": 5}, "Probe-WideBold.otf has width number 3, and the narrower Probe-Bold.otf has 5"),
-    ({"Compressed": 3, "Condensed": 3}, None),  # families disagree about which is narrower
-    ({"Narrow": 5, "Bold": 5}, None),  # another weight
-])
-def test_width_numbers_that_are_out_of_order_are_listed(fonts, noted):
-    assert width_order_notes([ev(f"Probe-{k}", 0.0, weight=(400, w)) for k, w in fonts.items()]) == ([noted] if noted else [])
 
 
 @pytest.mark.parametrize("slants, linked", [

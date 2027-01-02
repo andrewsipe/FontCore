@@ -549,7 +549,7 @@ def _width_rank(word: str) -> int:
 
 
 def _out_of_order(evidence: Iterable[FontEvidence], word: re.Pattern, rank, number: int, top: int) -> list[tuple]:
-    """One ((lower name, its number), (higher name, its number)) for each family where the higher one's number isn't higher."""
+    """One ((lower number, its name, its font), (higher number, its name, its font)) for each family where the higher one's number isn't higher."""
     groups: dict = {}
     for e in evidence:
         if e.static and not e.error and e.names and e.weight:
@@ -559,28 +559,15 @@ def _out_of_order(evidence: Iterable[FontEvidence], word: re.Pattern, rank, numb
             place = rank("".join(filter(None, m.groups())) if m else "")
             if place is not None:
                 rest = " ".join(word.sub(" ", text, count=1).split())  # only the word being ranked may differ
-                groups.setdefault(family, {}).setdefault(rest, []).append((place, e.weight[number], Path(e.name or e.path).name))
+                groups.setdefault(family, {}).setdefault(rest, []).append((place, e.weight[number], Path(e.name or e.path).name, e))
     out = []
     for family in sorted(groups):
         for fonts in groups[family].values():
-            hit = next(((a[1:], b[1:]) for a, b in combinations(sorted(fonts), 2) if a[0] < b[0] and a[1] >= b[1] and b[1] < top), None)
+            hit = next(((a[1:], b[1:]) for a, b in combinations(sorted(fonts, key=lambda font: font[:3]), 2) if a[0] < b[0] and a[1] >= b[1] and b[1] < top), None)
             if hit:
                 out.append(hit)
                 break
     return out
-
-
-def weight_order_notes(evidence: Iterable[FontEvidence]) -> list[str]:
-    """One line for each family where a heavier weight name has a usWeightClass that isn't higher than a lighter one's. 900 is the
-    usual top, so Black and Extrablack may share it."""
-    return [f"{heavier} has weight number {heavy}, and the lighter {lighter} has {light}"
-            for (light, lighter), (heavy, heavier) in _out_of_order(evidence, _WEIGHT_NAME, _WEIGHT_RANK.get, 0, 900)]
-
-
-def width_order_notes(evidence: Iterable[FontEvidence]) -> list[str]:
-    """One line for each family where a wider style has a usWidthClass that isn't higher than a narrower one's."""
-    return [f"{wider} has width number {wide}, and the narrower {narrower} has {narrow}"
-            for (narrow, narrower), (wide, wider) in _out_of_order(evidence, _WIDTH_NAME, _width_rank, 1, 10)]
 
 
 def load_overrides(path: Optional[str] = None) -> list:
@@ -709,4 +696,4 @@ def decide_slopes(paths: Iterable[str]) -> list[SlopeDecision]:
     return resolve_slopes([gather_evidence(str(p)) for p in paths])
 
 
-__all__ = ["is_bold", "weight_order_notes", "width_number", "width_order_notes", "load_overrides", "italic_links", "clear_decisions", "decide_slopes", "FontEvidence", "SlopeDecision", "gather_evidence", "resolve_slopes", "family_key", "filename_slope"]
+__all__ = ["is_bold", "width_number", "load_overrides", "italic_links", "clear_decisions", "decide_slopes", "FontEvidence", "SlopeDecision", "gather_evidence", "resolve_slopes", "family_key", "filename_slope"]

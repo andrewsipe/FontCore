@@ -362,6 +362,8 @@ The weight number (`usWeightClass`) is what current software uses to order weigh
 - **When the names and the letters disagree, a person decides.** Nothing in that set changes. The note gives the reason, both numbers and the
   numbers the letters suggest.
 - **Without a Regular and a Bold, nothing changes.** A Bold that isn't 700 and a number outside 1 to 1000 are noted.
+- **A number a person typed is settled.** It gets no note, and the other weights go around it where they can. Fauntry passes these in.
+- **A wrong name isn't noted when the number is right.** Only a number that the letters would change needs a person.
 - **Optical sizes are measured apart**, because their names differ. A Text and a Display don't share a ladder.
 
 ### Width number
@@ -379,7 +381,7 @@ the normal width: 50, 62.5, 75, 87.5, 100, 112.5, 125, 150 and 200 for 1 to 9. (
 **Variable fonts** aren't measured. OpenType ties both numbers to the defaults of the axes, so they come from there. An axis that counts in
 another unit, such as stem thickness, is left alone. One shows itself when its range has no 400, or no 100 for width.
 
-Checked on 227,562 static FontVault fonts, read-only: 19,365 get a new weight number and 9,485 a new width number. 626 and 67 lines ask for a
+Checked on 227,562 static FontVault fonts, read-only: 19,385 get a new weight number and 9,569 a new width number. 617 and 54 lines ask for a
 person. A second run changes nothing.
 
 ### Why these rules
