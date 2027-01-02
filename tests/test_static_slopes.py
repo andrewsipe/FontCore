@@ -64,6 +64,8 @@ def test_weight_numbers_that_are_out_of_order_are_listed(fonts, noted):
     ("Probe-Condensed", 2, 2),  # someone chose 2
     ("Probe-XXCondensed", 5, 5), ("Probe-Narrow", 5, 5), ("Probe-Wide", 5, 5),  # not OpenType's words
     ("ProbeCondensed-Bold", 5, 5), ("Probe-Bold", 5, 5),  # part of the family name, or no width
+    ("Probe-Condensed", 0, 3), ("Probe-Bold", 0, 5), ("Probe-Narrow", 65529, 5),  # not widths
+    ("Probe-Bold", 1, 1), ("Probe-Bold", 9, 9),
 ])
 def test_a_standard_width_word_gives_its_number_to_a_font_that_still_says_normal(name, stored, number):
     assert width_number(f"/f/{name}.otf", stored) == number

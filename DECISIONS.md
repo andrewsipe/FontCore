@@ -360,7 +360,8 @@ The width number (`usWidthClass`) orders the widths of a family. Adobe menus sor
 
 - **A standard width word sets it, when the font still says 5 (normal).** The words are OpenType's own: Condensed and Expanded, alone or with
   Semi, Extra or Ultra. Extended counts as Expanded. The word comes from the filename's style, so `Probe-CondensedBold` gets 3.
-- **Any other number stays.** Someone chose it.
+- **Any other number from 1 to 9 stays.** Someone chose it.
+- **A number outside 1 to 9 counts as normal.** It isn't a width, so nobody chose it. (2027-01-02)
 - **Other words are listed, not fixed.** Families disagree about Narrow, Compressed, Wide and XXCondensed. FontFixer lists a family where such a
   style isn't narrower or wider than the normal width.
 - Variable fonts are left alone. The words in their filenames name axes.

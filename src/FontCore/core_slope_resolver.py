@@ -532,12 +532,12 @@ _WIDTH_NAME = re.compile(r"\b(?:(x+|extra|ultra|semi|demi) ?)?(condensed|compres
 
 
 def width_number(filename: str, stored: int) -> int:
-    """The usWidthClass a static font should have. One that still says 5 (normal) gets OpenType's number for a standard width word
-    in its filename's style. Any other number, or another word such as Narrow, is left for a person."""
-    if stored != 5:
+    """The usWidthClass a static font should have. One that still says 5 (normal), or a number outside 1 to 9, gets OpenType's number for
+    a standard width word in its filename's style, or else 5. Any other number, or another word such as Narrow, is left for a person."""
+    if stored != 5 and 1 <= stored <= 9:
         return stored
     m = _WIDTH_NAME.search(" ".join(_split_name("", Path(filename).stem.partition("-")[2])[1]))
-    return _WIDTH_NUMBER.get("".join(filter(None, m.groups())), stored) if m else stored
+    return _WIDTH_NUMBER.get("".join(filter(None, m.groups())), 5) if m else 5
 
 
 def _width_rank(word: str) -> int:
