@@ -904,8 +904,8 @@ def get_stat_elided_fallback_name_binary(font) -> str | None:
 
 
 def _collect_used_name_ids_binary(font: TTFont) -> set[int]:
-    """Collect all used nameIDs from binary font."""
-    used: set[int] = set()
+    """Collect all used nameIDs from binary font. One that a style points to is taken, even if its name is missing."""
+    used = _collect_low_nameids_from_fvar_binary(font, 0xFFFE) | _collect_low_nameids_from_stat_binary(font, 0xFFFE)
     try:
         if "name" not in font:
             return used
@@ -1108,6 +1108,19 @@ def _collect_low_nameids_from_stat_binary(font: TTFont, threshold: int) -> set[i
     return low_ids
 
 
+def _detach_missing_name_binary(font: TTFont, old_id: int) -> int:
+    """Point the styles that use a missing name at an ID without one, or a name written at ``old_id`` later would become theirs. The STAT
+    fallback stays: it is meant to be the font's own style name."""
+    stat = font["STAT"].table if "STAT" in font else None
+    values = getattr(getattr(stat, "AxisValueArray", None), "AxisValue", None) or []
+    uses = [(style, "subfamilyNameID") for style in (font["fvar"].instances if "fvar" in font else [])] + [(value, "ValueNameID") for value in values]
+    uses = [(item, attr) for item, attr in uses if getattr(item, attr, None) == old_id]
+    new_id = allocate_private_name_id_binary(font)
+    for item, attr in uses:
+        setattr(item, attr, new_id)
+    return len(uses)
+
+
 def preserve_low_nameids_in_fvar_stat_binary(font: TTFont, threshold: int = 17) -> int:
     """Find fvar/STAT references to nameIDs <= threshold and remap them (binary)."""
     to_remap: set[int] = set()
@@ -1132,6 +1145,7 @@ def preserve_low_nameids_in_fvar_stat_binary(font: TTFont, threshold: int = 17) 
                 except Exception:
                     old_str = str(rec)
             if not old_str:
+                total_changes += _detach_missing_name_binary(font, old_id)
                 continue
             new_id = find_existing_private_name_id_binary(font, old_str)
             if new_id is None:

@@ -7,12 +7,37 @@ try:
 except ImportError:
     from xml.etree import ElementTree as ET
 
+from fontTools.fontBuilder import FontBuilder
+
 from FontCore.core_ttx_table_io import (
     _collect_used_name_ids_ttx,
+    create_private_namerecord_binary,
     create_private_namerecord_ttx,
     find_existing_private_name_id_ttx,
+    preserve_low_nameids_in_fvar_stat_binary,
     preserve_low_nameids_in_fvar_stat_ttx,
 )
+
+
+def test_a_style_whose_name_is_missing_does_not_take_one_written_later():
+    builder = FontBuilder(1000)
+    builder.setupGlyphOrder([".notdef"])
+    builder.setupNameTable({"familyName": "Probe", "styleName": "Regular"})
+    builder.setupFvar([("wght", 200, 200, 900, "Weight")], [{"location": {"wght": at}, "stylename": name} for at, name in ((200, "Thin"), (400, "Regular"))])
+    builder.setupStat([{"tag": "wght", "name": "Weight", "values": [{"value": 200, "name": "Thin"}]}])
+    font = builder.font
+    thin, regular = font["fvar"].instances
+    value, stat = font["STAT"].table.AxisValueArray.AxisValue[0], font["STAT"].table
+    thin.subfamilyNameID = value.ValueNameID = stat.ElidedFallbackNameID = 17
+
+    assert preserve_low_nameids_in_fvar_stat_binary(font) == 3  # and Regular, which borrowed nameID 2
+    font["name"].setName("Upright", 17, 3, 1, 0x409)
+    added = create_private_namerecord_binary(font, "Mega")
+    assert thin.subfamilyNameID == value.ValueNameID != added
+    assert font["name"].getDebugName(thin.subfamilyNameID) is None
+    assert font["name"].getDebugName(regular.subfamilyNameID) == "Regular"
+    assert stat.ElidedFallbackNameID == 17
+    assert preserve_low_nameids_in_fvar_stat_binary(font) == 1  # the fallback, which has a name now
 
 
 def _minimal_vf_ttx_root() -> ET.Element:
