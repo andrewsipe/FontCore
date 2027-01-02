@@ -96,12 +96,16 @@ def class_numbers(evidence: Iterable[FontEvidence]) -> tuple[dict[str, tuple[int
                 for e in some:  # a style that a person has to look at keeps the number it has
                     number = done[style] or (e.weight[0], e.weight[2])[at]
                     numbers[e.path] = (number, numbers[e.path][1]) if at == 0 else (numbers[e.path][0], number)
+    doubtful: dict = defaultdict(list)  # (family, number, what's wrong) -> its fonts, so that a family gets one line
     for e in left["weight"]:
-        name, number = _name(e), e.weight[0]
+        number = e.weight[0]
         if not 1 <= number <= 1000:
-            notes["weight"].append(f"{name} has weight number {number}. Weights go from 1 to 1000, and without a Regular and a Bold beside it, this one can't be measured")
+            doubtful[e.names[0][0], number, "Weights go from 1 to 1000, and measuring one needs a Regular and a Bold beside it"].append(e)
         elif _words(e)[1] == "bold" and number != 700:
-            notes["weight"].append(f"{name} has weight number {number}. Bold is usually 700")
+            doubtful[e.names[0][0], number, "Bold is usually 700"].append(e)
+    for (_, number, why), some in doubtful.items():
+        has = f" and {len(some) - 1} more have" if len(some) > 1 else " has"
+        notes["weight"].append(f"{_name(some[0])}{has} weight number {number}. {why}")
     notes["weight"] += weight_order_notes(left["weight"])
     notes["width"] += width_order_notes([replace(e, weight=numbers[e.path]) for e in left["width"]])
     return numbers, notes

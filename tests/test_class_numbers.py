@@ -47,8 +47,8 @@ def test_weights_follow_the_letters(fonts, expected):
      "Probe-Regular.ttf has thinner letters than Probe-Light.ttf, but its name says it's heavier. They have weight numbers 400 and 300. "
      "By their letters they'd be 400 and 500"),
     ({"Light": (400, 0.07), "Bold": (600, 0.19)}, "Probe-Bold.ttf has weight number 600. Bold is usually 700"),  # no Regular to measure from
-    ({"Light": (0, 0.07)}, "Probe-Light.ttf has weight number 0. Weights go from 1 to 1000, and without a Regular and a Bold beside it, "
-                           "this one can't be measured"),
+    ({"Bold": (600, 0.19), "BoldItalic": (600, 0.19)}, "Probe-Bold.ttf and 1 more have weight number 600. Bold is usually 700"),
+    ({"Light": (0, 0.07)}, "Probe-Light.ttf has weight number 0. Weights go from 1 to 1000, and measuring one needs a Regular and a Bold beside it"),
 ])
 def test_a_weight_that_cannot_be_settled_is_kept_and_noted(fonts, note):
     assert weights(**fonts) == ({s: n for s, (n, _) in fonts.items()}, [note])

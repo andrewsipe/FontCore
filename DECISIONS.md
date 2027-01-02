@@ -379,7 +379,7 @@ the normal width: 50, 62.5, 75, 87.5, 100, 112.5, 125, 150 and 200 for 1 to 9. (
 **Variable fonts** aren't measured. OpenType ties both numbers to the defaults of the axes, so they come from there. An axis that counts in
 another unit, such as stem thickness, is left alone. One shows itself when its range has no 400, or no 100 for width.
 
-Checked on 227,562 static FontVault fonts, read-only: 19,365 get a new weight number and 9,485 a new width number. 1,156 and 67 notes ask for a
+Checked on 227,562 static FontVault fonts, read-only: 19,365 get a new weight number and 9,485 a new width number. 626 and 67 lines ask for a
 person. A second run changes nothing.
 
 ### Why these rules
